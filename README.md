@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## CMS setup
+
+The `/admin` content manager uses Supabase Auth, Postgres, row-level security,
+and Storage. To enable it:
+
+1. Create a Supabase project and run `supabase/migrations/0001_cms.sql` in its SQL editor.
+2. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
+3. In Supabase Authentication, disable public sign-ups and create the editor account manually.
+  4. Find that user's UUID in Authentication → Users, then run:
+
+```sql
+insert into public.cms_admins (user_id) values ('THE-USER-UUID');
+```
+
+5. Add the same environment variables to the production deployment, then visit `/admin`.
+
+Only users explicitly listed in `cms_admins` can create, edit, publish, delete,
+or upload content. The public key is intentionally safe to expose; database and
+storage access remain enforced by Supabase row-level policies.
