@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { createSupabasePublicClient, createSupabaseServerClient } from "./supabase/server";
 export { youtubeId } from "./cms-utils";
 
+export type ContentKind = "work" | "link" | "image";
+
 export type Work = {
   id: string;
   title: string;
@@ -11,6 +13,8 @@ export type Work = {
   content: string;
   image_url: string | null;
   youtube_id: string | null;
+  kind: ContentKind;
+  external_url: string | null;
   published: boolean;
   sort_order: number;
   created_at: string;
@@ -18,7 +22,7 @@ export type Work = {
 };
 
 const WORK_FIELDS =
-  "id,title,slug,summary,content,image_url,youtube_id,published,sort_order,created_at,updated_at";
+  "id,title,slug,summary,content,image_url,youtube_id,kind,external_url,published,sort_order,created_at,updated_at";
 
 export async function getPublishedWorks(): Promise<Work[]> {
   const supabase = createSupabasePublicClient();

@@ -1,35 +1,168 @@
 import Link from "next/link";
 import { saveWork } from "@/app/admin/actions";
-import type { Work } from "@/lib/cms";
+import type { ContentKind, Work } from "@/lib/cms";
 
-const field = "mt-2 w-full border border-rule bg-white px-4 py-3 font-normal outline-none focus:border-brand";
+const field = "mt-2 w-full rounded-sm border border-rule bg-white px-4 py-3 text-base font-normal outline-none transition-colors placeholder:text-ink-muted/60 focus:border-brand focus:ring-1 focus:ring-brand";
 
-export function WorkForm({ work, error }: { work?: Work | null; error?: string }) {
+const copy: Record<ContentKind, { label: string; title: string; description: string }> = {
+  work: {
+    label: "work",
+    title: "Work",
+    description: "A project, programme, publication, story, or video produced by DevSolve.",
+  },
+  link: {
+    label: "link",
+    title: "Link",
+    description: "An external website, report, download, or resource worth sharing.",
+  },
+  image: {
+    label: "image",
+    title: "Image",
+    description: "A photograph or artwork for the public DevSolve gallery.",
+  },
+};
+
+export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; error?: string; kind?: ContentKind }) {
+  const contentKind = work?.kind ?? kind;
+  const details = copy[contentKind];
+  const sectionLink = `/admin?section=${contentKind}`;
+
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <Link href="/admin" className="text-sm font-semibold text-brand">← Content manager</Link>
-      <h1 className="mt-6 text-4xl font-bold tracking-tight">{work ? "Edit work" : "Add work"}</h1>
-      {error && <p className="mt-6 border border-brand bg-brand-10 p-3 text-sm text-brand">{error}</p>}
-      <form action={saveWork} className="mt-8 space-y-6" encType="multipart/form-data">
-        {work && <input type="hidden" name="id" value={work.id} />}
-        <label className="block text-sm font-semibold">Title<input className={field} name="title" defaultValue={work?.title} required maxLength={140} /></label>
-        <label className="block text-sm font-semibold">Slug<input className={field} name="slug" defaultValue={work?.slug} required maxLength={100} placeholder="my-project" pattern="[a-z0-9-]+" /></label>
-        <label className="block text-sm font-semibold">Short summary<textarea className={field} name="summary" defaultValue={work?.summary} required rows={3} maxLength={360} /></label>
-        <label className="block text-sm font-semibold">Full content<textarea className={field} name="content" defaultValue={work?.content} required rows={12} /></label>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <label className="block text-sm font-semibold">Image upload<input className={field} name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></label>
-          <label className="block text-sm font-semibold">Or image URL<input className={field} name="image_url" type="url" defaultValue={work?.image_url ?? ""} placeholder="https://…" /></label>
+    <main className="min-h-screen bg-[#f5f1e8]">
+      <header className="border-b border-rule bg-surface">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-10">
+          <div className="flex items-center gap-3 text-sm">
+            <Link href="/admin" className="font-bold text-brand">DevSolve CMS</Link>
+            <span className="text-ink-muted">/</span>
+            <Link href={sectionLink} className="font-semibold text-ink-muted hover:text-brand">{details.title}s</Link>
+            <span className="text-ink-muted">/</span>
+            <span className="font-semibold">{work ? "Edit" : "Create"}</span>
+          </div>
+          <Link href={sectionLink} className="rounded-sm border border-rule bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand">Cancel and return</Link>
         </div>
-        <label className="block text-sm font-semibold">YouTube URL<input className={field} name="youtube_url" type="url" defaultValue={work?.youtube_id ? `https://youtu.be/${work.youtube_id}` : ""} placeholder="https://youtu.be/…" /></label>
-        <div className="flex flex-wrap items-center gap-8">
-          <label className="text-sm font-semibold">Display order<input className="ml-3 w-24 border border-rule bg-white px-3 py-2 font-normal" name="sort_order" type="number" defaultValue={work?.sort_order ?? 0} /></label>
-          <label className="flex items-center gap-2 text-sm font-semibold"><input name="published" type="checkbox" defaultChecked={work?.published} /> Publish now</label>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-14">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">{work ? `Editing ${details.label}` : `New ${details.label}`}</p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">{work ? work.title : `Create a new ${details.label}`}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{details.description}</p>
         </div>
-        <div className="flex gap-3 border-t border-rule pt-6">
-          <button className="bg-brand px-6 py-3 font-semibold text-white">Save work</button>
-          <Link href="/admin" className="border border-rule px-6 py-3 font-semibold">Cancel</Link>
-        </div>
-      </form>
+
+        {error && <div role="alert" className="mt-8 border-l-4 border-brand bg-brand-10 px-5 py-4 text-sm font-medium text-brand">{error}</div>}
+
+        <form action={saveWork} className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_280px]" encType="multipart/form-data">
+          {work && <input type="hidden" name="id" value={work.id} />}
+          <input type="hidden" name="kind" value={contentKind} />
+
+          <div className="space-y-6">
+            <section className="border border-rule bg-white p-6 md:p-8">
+              <div className="border-b border-rule pb-5">
+                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 1</p>
+                <h2 className="mt-2 text-2xl font-bold">Basic information</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">Give visitors a clear reason to open and understand this content.</p>
+              </div>
+              <div className="mt-6 space-y-6">
+                <label className="block text-sm font-bold">
+                  Title <span className="text-brand">*</span>
+                  <span className="mt-1 block font-normal text-ink-muted">Use a short, descriptive name that makes sense out of context.</span>
+                  <input className={field} name="title" defaultValue={work?.title} required maxLength={140} placeholder={contentKind === "work" ? "Community leadership programme" : contentKind === "link" ? "Kerala development resources" : "Workshop with local leaders"} />
+                </label>
+                <label className="block text-sm font-bold">
+                  Page identifier <span className="text-brand">*</span>
+                  <span className="mt-1 block font-normal text-ink-muted">Lowercase words separated by hyphens. Used for direct links.</span>
+                  <div className="mt-2 flex rounded-sm border border-rule bg-white focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
+                    <span className="border-r border-rule bg-surface px-4 py-3 font-mono text-sm text-ink-muted">/works#</span>
+                    <input className="min-w-0 flex-1 px-4 py-3 font-mono text-sm outline-none" name="slug" defaultValue={work?.slug} required maxLength={100} placeholder="community-leadership" pattern="[a-z0-9-]+" />
+                  </div>
+                </label>
+                <label className="block text-sm font-bold">
+                  Short summary <span className="text-brand">*</span>
+                  <span className="mt-1 block font-normal text-ink-muted">A concise introduction shown prominently on the public page. Maximum 360 characters.</span>
+                  <textarea className={field} name="summary" defaultValue={work?.summary} required rows={3} maxLength={360} placeholder="Explain what this is and why it matters." />
+                </label>
+              </div>
+            </section>
+
+            <section className="border border-rule bg-white p-6 md:p-8">
+              <div className="border-b border-rule pb-5">
+                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 2</p>
+                <h2 className="mt-2 text-2xl font-bold">Content and destination</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">Add the supporting detail and where visitors should go next.</p>
+              </div>
+              <div className="mt-6 space-y-6">
+                <label className="block text-sm font-bold">
+                  Detailed description
+                  <span className="mt-1 block font-normal text-ink-muted">Optional supporting information. Paragraph breaks will be preserved.</span>
+                  <textarea className={field} name="content" defaultValue={work?.content} rows={10} placeholder="Add context, outcomes, credits, or other useful details." />
+                </label>
+                <label className="block text-sm font-bold">
+                  {contentKind === "link" ? <>Destination URL <span className="text-brand">*</span></> : "Related URL"}
+                  <span className="mt-1 block font-normal text-ink-muted">{contentKind === "link" ? "The page visitors will open when they select this resource." : "Optional link to a project page, report, or related resource."}</span>
+                  <input className={field} name="external_url" type="url" defaultValue={work?.external_url ?? ""} placeholder="https://example.org/resource" required={contentKind === "link"} />
+                </label>
+                {contentKind === "work" && (
+                  <label className="block text-sm font-bold">
+                    YouTube video
+                    <span className="mt-1 block font-normal text-ink-muted">Optional. Paste a complete YouTube or youtu.be URL.</span>
+                    <input className={field} name="youtube_url" type="url" defaultValue={work?.youtube_id ? `https://youtu.be/${work.youtube_id}` : ""} placeholder="https://youtu.be/…" />
+                  </label>
+                )}
+              </div>
+            </section>
+
+            <section className="border border-rule bg-white p-6 md:p-8">
+              <div className="border-b border-rule pb-5">
+                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 3</p>
+                <h2 className="mt-2 text-2xl font-bold">Image</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{contentKind === "image" ? "An image is required for gallery entries." : "Add an optional cover image to improve visual recognition."}</p>
+              </div>
+              {work?.image_url && (
+                <div className="mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={work.image_url} alt={`Current image for ${work.title}`} className="max-h-72 w-full object-cover" />
+                  <p className="mt-2 text-xs text-ink-muted">Current image. Uploading a new file will replace it.</p>
+                </div>
+              )}
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <label className="block text-sm font-bold">
+                  Upload an image
+                  <span className="mt-1 block font-normal text-ink-muted">JPG, PNG, WebP, or GIF. Maximum 5 MB.</span>
+                  <input className={`${field} file:mr-3 file:border-0 file:bg-surface-warm file:px-3 file:py-2 file:text-sm file:font-semibold`} name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+                </label>
+                <label className="block text-sm font-bold">
+                  Or use an image URL
+                  <span className="mt-1 block font-normal text-ink-muted">Use a secure, publicly accessible image address.</span>
+                  <input className={field} name="image_url" type="url" defaultValue={work?.image_url ?? ""} placeholder="https://…" />
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside className="space-y-5 lg:sticky lg:top-6">
+            <section className="border border-rule bg-white p-6">
+              <h2 className="text-lg font-bold">Publishing</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">Choose whether this entry is public now or saved privately as a draft.</p>
+              <label className="mt-5 flex cursor-pointer items-start gap-3 border border-rule bg-surface p-4">
+                <input name="published" type="checkbox" defaultChecked={work?.published} className="mt-1 h-4 w-4 accent-brand" />
+                <span><span className="block text-sm font-bold">Publish on website</span><span className="mt-1 block text-xs leading-relaxed text-ink-muted">Uncheck to keep this entry as a draft.</span></span>
+              </label>
+              <label className="mt-5 block text-sm font-bold">
+                Display order
+                <span className="mt-1 block font-normal text-ink-muted">Lower numbers appear first.</span>
+                <input className={field} name="sort_order" type="number" defaultValue={work?.sort_order ?? 0} />
+              </label>
+            </section>
+
+            <section className="border border-rule bg-white p-6">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Ready to save?</h2>
+              <button className="mt-4 w-full rounded-sm bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{work ? `Save ${details.label}` : `Create ${details.label}`}</button>
+              <Link href={sectionLink} className="mt-3 block w-full rounded-sm border border-rule px-5 py-3 text-center text-sm font-semibold hover:border-brand">Cancel</Link>
+              <p className="mt-4 text-xs leading-relaxed text-ink-muted">Required fields are marked with an asterisk. You can edit this entry again at any time.</p>
+            </section>
+          </aside>
+        </form>
+      </div>
     </main>
   );
 }

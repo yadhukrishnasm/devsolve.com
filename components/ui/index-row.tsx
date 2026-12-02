@@ -44,8 +44,14 @@ export function IndexRow({
   const classes = cn("flex items-start gap-4 py-5", href && "group", className);
 
   if (href) {
+    const isExternal = href.startsWith("http");
     return (
-      <a href={href} className={classes}>
+      <a
+        href={href}
+        className={classes}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noreferrer" : undefined}
+      >
         {content}
       </a>
     );

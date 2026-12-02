@@ -40,7 +40,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 The `/admin` content manager uses Supabase Auth, Postgres, row-level security,
 and Storage. To enable it:
 
-1. Create a Supabase project and run `supabase/migrations/0001_cms.sql` in its SQL editor.
+1. Create a Supabase project and run the SQL files in `supabase/migrations/` in numerical order.
 2. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
 3. In Supabase Authentication, disable public sign-ups and create the editor account manually.
   4. Find that user's UUID in Authentication → Users, then run:

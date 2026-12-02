@@ -6,7 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireCmsAdmin, youtubeId } from "@/lib/cms";
 
 function message(path: string, kind: "error" | "success", value: string): never {
-  redirect(`${path}?${kind}=${encodeURIComponent(value)}`);
+  redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(value)}`);
 }
 
 function text(form: FormData, name: string) {
@@ -57,15 +57,21 @@ export async function saveWork(form: FormData) {
     .replace(/^-|-$/g, "");
   const summary = text(form, "summary");
   const content = text(form, "content");
+  const kind = ["work", "link", "image"].includes(text(form, "kind"))
+    ? text(form, "kind") as "work" | "link" | "image"
+    : "work";
+  const externalUrl = text(form, "external_url") || null;
   const youtubeUrl = text(form, "youtube_url");
   const parsedYoutubeId = youtubeId(youtubeUrl);
   let imageUrl = text(form, "image_url") || null;
   const image = form.get("image");
-  const returnPath = id ? `/admin/works/${id}` : "/admin/works/new";
+  const returnPath = id ? `/admin/works/${id}` : `/admin/works/new?type=${kind}`;
 
-  if (!title || !slug || !summary || !content)
-    message(returnPath, "error", "Title, slug, summary, and content are required.");
+  if (!title || !slug || !summary)
+    message(returnPath, "error", "Title, slug, and summary are required.");
   if (!validHttpUrl(imageUrl ?? "")) message(returnPath, "error", "Image URL must use http or https.");
+  if (!validHttpUrl(externalUrl ?? "")) message(returnPath, "error", "Link URL must use http or https.");
+  if (kind === "link" && !externalUrl) message(returnPath, "error", "A URL is required for links.");
   if (youtubeUrl && !parsedYoutubeId)
     message(returnPath, "error", "Enter a valid YouTube video URL.");
 
@@ -85,6 +91,9 @@ export async function saveWork(form: FormData) {
     imageUrl = supabase.storage.from("works").getPublicUrl(path).data.publicUrl;
   }
 
+  if (kind === "image" && !imageUrl)
+    message(returnPath, "error", "Upload an image or enter an image URL.");
+
   const values = {
     title,
     slug,
@@ -92,6 +101,8 @@ export async function saveWork(form: FormData) {
     content,
     image_url: imageUrl,
     youtube_id: parsedYoutubeId,
+    kind,
+    external_url: externalUrl,
     published: form.get("published") === "on",
     sort_order: Number.parseInt(text(form, "sort_order") || "0", 10) || 0,
     updated_at: new Date().toISOString(),
@@ -109,7 +120,7 @@ export async function saveWork(form: FormData) {
 
   revalidatePath("/works");
   revalidatePath("/admin");
-  message("/admin", "success", "Work saved.");
+  message(`/admin?section=${kind}`, "success", "Content saved.");
 }
 
 export async function deleteWork(form: FormData) {
@@ -121,5 +132,5 @@ export async function deleteWork(form: FormData) {
   if (error) message("/admin", "error", "The work could not be deleted.");
   revalidatePath("/works");
   revalidatePath("/admin");
-  message("/admin", "success", "Work deleted.");
+  message("/admin", "success", "Content deleted.");
 }

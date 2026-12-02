@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { href: "/what-we-do", label: "What We Do" },
   { href: "/what-we-offer", label: "What We Offer" },
   { href: "/how-we-work", label: "How We Work" },
-  { href: "/works", label: "Our Work" },
+  { href: "/works", label: "Work & Resources" },
 ];
 
 export function Navbar() {
