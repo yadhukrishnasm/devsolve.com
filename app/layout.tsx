@@ -4,10 +4,13 @@ import { JetBrains_Mono, Noto_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { registeredOfficeAddress } from "@/lib/contact";
 import { siteUrl, siteDescription } from "@/lib/site";
+import { DemoBanner } from "@/components/demo-banner";
+import { demoEnabled } from "@/lib/demo";
 
 const ENTITY_SENTENCE = siteDescription;
 
 export const metadata: Metadata = {
+  robots: demoEnabled ? { index: false, follow: false } : undefined,
   metadataBase: new URL(siteUrl),
   title: {
     default: "DevSolve — Institute for Leadership, Governance & Development",
@@ -80,7 +83,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${notoSans.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen text-ink antialiased">
+      <body className="min-h-screen text-ink antialiased" style={{ overflowWrap: "anywhere" }}>
+        <DemoBanner />
         {children}
 
         <script
@@ -88,7 +92,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }}
         />
 
-        <GoogleAnalytics />
+        {!demoEnabled && <GoogleAnalytics />}
       </body>
     </html>
   );

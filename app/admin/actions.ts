@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireCmsAdmin, youtubeId } from "@/lib/cms";
+import { categories, sectionOf, type ContentKind } from "@/lib/content-model";
+import { validHttpUrl, validDate, imageUploadError, textFieldsValid } from "@/lib/cms-utils";
 
 function message(path: string, kind: "error" | "success", value: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(value)}`);
@@ -11,15 +13,6 @@ function message(path: string, kind: "error" | "success", value: string): never 
 
 function text(form: FormData, name: string) {
   return String(form.get(name) ?? "").trim();
-}
-
-function validHttpUrl(value: string) {
-  if (!value) return true;
-  try {
-    return ["http:", "https:"].includes(new URL(value).protocol);
-  } catch {
-    return false;
-  }
 }
 
 export async function login(form: FormData) {
@@ -57,8 +50,8 @@ export async function saveWork(form: FormData) {
     .replace(/^-|-$/g, "");
   const summary = text(form, "summary");
   const content = text(form, "content");
-  const kind = ["work", "link", "image"].includes(text(form, "kind"))
-    ? text(form, "kind") as "work" | "link" | "image"
+  const kind = ["work", "programme", "resource", "career", "link", "image"].includes(text(form, "kind"))
+    ? text(form, "kind") as ContentKind
     : "work";
   const externalUrl = text(form, "external_url") || null;
   const youtubeUrl = text(form, "youtube_url");
@@ -66,20 +59,38 @@ export async function saveWork(form: FormData) {
   let imageUrl = text(form, "image_url") || null;
   const image = form.get("image");
   const returnPath = id ? `/admin/works/${id}` : `/admin/works/new?type=${kind}`;
+  const section = sectionOf(kind);
+  const category = text(form, "category") || categories[section][0];
+  const documentUrl = text(form, "document_url") || null;
+  const status = text(form, "status") || "Active";
+  if (!["Active", "Upcoming", "Open", "Completed", "Closed", "Cancelled"].includes(status))
+    message(returnPath, "error", "Choose a valid publication status.");
+  if (!categories[section].includes(category)) message(returnPath, "error", "Choose a valid content category.");
+  if (!validHttpUrl(documentUrl ?? "")) message(returnPath, "error", "Document URL must use http or https.");
+  const dates = Object.fromEntries(["start_date", "end_date", "deadline"].map((name) => [name, text(form, name) || null]));
+  for (const value of Object.values(dates)) {
+    if (!validDate(value))
+      message(returnPath, "error", "Enter a valid date.");
+  }
+  if (dates.start_date && dates.end_date && dates.end_date < dates.start_date)
+    message(returnPath, "error", "End date must be on or after the start date.");
 
   if (!title || !slug || !summary)
     message(returnPath, "error", "Title, slug, and summary are required.");
+  if (!textFieldsValid(title, slug, summary))
+    message(returnPath, "error", "Check the title, summary length, and page identifier.");
   if (!validHttpUrl(imageUrl ?? "")) message(returnPath, "error", "Image URL must use http or https.");
   if (!validHttpUrl(externalUrl ?? "")) message(returnPath, "error", "Link URL must use http or https.");
-  if (kind === "link" && !externalUrl) message(returnPath, "error", "A URL is required for links.");
+  if (category === "Link" && !externalUrl) message(returnPath, "error", "A URL is required for links.");
+  if (category === "Video" && !parsedYoutubeId) message(returnPath, "error", "A YouTube URL is required for videos.");
+  if (category === "Podcast" && !parsedYoutubeId && !externalUrl)
+    message(returnPath, "error", "Add a listening link or a YouTube URL for this podcast episode.");
   if (youtubeUrl && !parsedYoutubeId)
     message(returnPath, "error", "Enter a valid YouTube video URL.");
 
   if (image instanceof File && image.size) {
-    if (image.size > 5 * 1024 * 1024)
-      message(returnPath, "error", "Images must be 5 MB or smaller.");
-    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(image.type))
-      message(returnPath, "error", "Use a JPG, PNG, WebP, or GIF image.");
+    const uploadError = imageUploadError(image);
+    if (uploadError) message(returnPath, "error", uploadError);
 
     const extension = image.type === "image/jpeg" ? "jpg" : image.type.split("/")[1];
     const path = `${crypto.randomUUID()}.${extension}`;
@@ -91,7 +102,7 @@ export async function saveWork(form: FormData) {
     imageUrl = supabase.storage.from("works").getPublicUrl(path).data.publicUrl;
   }
 
-  if (kind === "image" && !imageUrl)
+  if (category === "Image" && !imageUrl)
     message(returnPath, "error", "Upload an image or enter an image URL.");
 
   const values = {
@@ -103,24 +114,34 @@ export async function saveWork(form: FormData) {
     youtube_id: parsedYoutubeId,
     kind,
     external_url: externalUrl,
+    category,
+    featured: form.get("featured") === "on",
+    status,
+    ...dates,
+    location: text(form, "location"),
+    audience: text(form, "audience"),
+    client: text(form, "client"),
+    outcomes: text(form, "outcomes"),
+    document_url: documentUrl,
     published: form.get("published") === "on",
     sort_order: Number.parseInt(text(form, "sort_order") || "0", 10) || 0,
     updated_at: new Date().toISOString(),
   };
   const result = id
-    ? await supabase.from("works").update(values).eq("id", id)
-    : await supabase.from("works").insert(values);
+    ? await supabase.from("works").update(values).eq("id", id).select("id").single()
+    : await supabase.from("works").insert(values).select("id").single();
 
   if (result.error)
     message(
       returnPath,
       "error",
-      result.error.code === "23505" ? "That slug is already in use." : "The work could not be saved.",
+      result.error.code === "23505" ? "That slug is already in use." : "Content could not be saved. Check that all CMS migrations have been run.",
     );
 
-  revalidatePath("/works");
+  revalidatePath("/", "layout");
   revalidatePath("/admin");
-  message(`/admin?section=${kind}`, "success", "Content saved.");
+  if (form.get("intent") === "preview") redirect(`/admin/preview/${result.data!.id}`);
+  message(`/admin?section=${section}`, "success", "Content saved.");
 }
 
 export async function deleteWork(form: FormData) {
@@ -130,7 +151,7 @@ export async function deleteWork(form: FormData) {
     ? await supabase.from("works").delete().eq("id", id)
     : { error: new Error("Missing id") };
   if (error) message("/admin", "error", "The work could not be deleted.");
-  revalidatePath("/works");
+  revalidatePath("/", "layout");
   revalidatePath("/admin");
   message("/admin", "success", "Content deleted.");
 }

@@ -34,7 +34,6 @@ export default function WhoAreWe() {
       }
     >
       <SectionHeading
-        index="1"
         title="Who Are We"
         description={ORIGIN_STORY[0]}
       />

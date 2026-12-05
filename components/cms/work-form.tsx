@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { saveWork } from "@/app/admin/actions";
 import type { ContentKind, Work } from "@/lib/cms";
+import { categories, contentSections, sectionOf } from "@/lib/content-model";
 
 const field = "mt-2 w-full rounded-sm border border-rule bg-white px-4 py-3 text-base font-normal outline-none transition-colors placeholder:text-ink-muted/60 focus:border-brand focus:ring-1 focus:ring-brand";
 
@@ -8,7 +9,7 @@ const copy: Record<ContentKind, { label: string; title: string; description: str
   work: {
     label: "work",
     title: "Work",
-    description: "A project, programme, publication, story, or video produced by DevSolve.",
+    description: "Showcase a project, consultancy assignment, research study, or completed training initiative.",
   },
   link: {
     label: "link",
@@ -20,12 +21,17 @@ const copy: Record<ContentKind, { label: string; title: string; description: str
     title: "Image",
     description: "A photograph or artwork for the public DevSolve gallery.",
   },
+  programme: { label: "programme", title: "Programme", description: "Publish training, workshops, events, shows, and courses with clear dates and registration instructions." },
+  resource: { label: "resource", title: "Resource", description: "Share a publication, announcement, podcast episode, video, or useful link." },
+  career: { label: "opportunity", title: "Career", description: "Publish a job, internship, or consultancy opportunity with a clear application deadline." },
 };
 
 export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; error?: string; kind?: ContentKind }) {
   const contentKind = work?.kind ?? kind;
   const details = copy[contentKind];
-  const sectionLink = `/admin?section=${contentKind}`;
+  const section = sectionOf(contentKind);
+  const sectionInfo = contentSections.find((item) => item.kind === section)!;
+  const sectionLink = `/admin?section=${section}`;
 
   return (
     <main className="min-h-screen bg-[#f5f1e8]">
@@ -34,7 +40,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
           <div className="flex items-center gap-3 text-sm">
             <Link href="/admin" className="font-bold text-brand">DevSolve CMS</Link>
             <span className="text-ink-muted">/</span>
-            <Link href={sectionLink} className="font-semibold text-ink-muted hover:text-brand">{details.title}s</Link>
+            <Link href={sectionLink} className="font-semibold text-ink-muted hover:text-brand">{sectionInfo.label}</Link>
             <span className="text-ink-muted">/</span>
             <span className="font-semibold">{work ? "Edit" : "Create"}</span>
           </div>
@@ -63,6 +69,12 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">Give visitors a clear reason to open and understand this content.</p>
               </div>
               <div className="mt-6 space-y-6">
+                <label className="block text-sm font-bold">Category
+                  <select name="category" className={field} defaultValue={work?.category ?? categories[section][0]}>
+                    {categories[section].map((category) => <option key={category}>{category}</option>)}
+                  </select>
+                  {section === "resource" && <span className="mt-2 block font-normal leading-relaxed text-ink-muted">Choose Announcement for the homepage notice board, or Podcast for an episode in Listen & Watch.</span>}
+                </label>
                 <label className="block text-sm font-bold">
                   Title <span className="text-brand">*</span>
                   <span className="mt-1 block font-normal text-ink-muted">Use a short, descriptive name that makes sense out of context.</span>
@@ -72,7 +84,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                   Page identifier <span className="text-brand">*</span>
                   <span className="mt-1 block font-normal text-ink-muted">Lowercase words separated by hyphens. Used for direct links.</span>
                   <div className="mt-2 flex rounded-sm border border-rule bg-white focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
-                    <span className="border-r border-rule bg-surface px-4 py-3 font-mono text-sm text-ink-muted">/works#</span>
+                    <span className="border-r border-rule bg-surface px-4 py-3 font-mono text-sm text-ink-muted">{sectionInfo.path}/</span>
                     <input className="min-w-0 flex-1 px-4 py-3 font-mono text-sm outline-none" name="slug" defaultValue={work?.slug} required maxLength={100} placeholder="community-leadership" pattern="[a-z0-9-]+" />
                   </div>
                 </label>
@@ -97,17 +109,42 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                   <textarea className={field} name="content" defaultValue={work?.content} rows={10} placeholder="Add context, outcomes, credits, or other useful details." />
                 </label>
                 <label className="block text-sm font-bold">
-                  {contentKind === "link" ? <>Destination URL <span className="text-brand">*</span></> : "Related URL"}
-                  <span className="mt-1 block font-normal text-ink-muted">{contentKind === "link" ? "The page visitors will open when they select this resource." : "Optional link to a project page, report, or related resource."}</span>
+                  {section === "career" ? "Application URL" : section === "programme" ? "Registration / application URL" : contentKind === "link" ? <>Destination URL <span className="text-brand">*</span></> : "Related / destination URL"}
+                  <span className="mt-1 block font-normal text-ink-muted">{section === "career" || section === "programme" ? "The application form visitors should use. Leave blank to direct them to Contact Us." : "Use the full URL. For podcasts, paste the episode’s Spotify, Apple Podcasts, or other listening link here, or add a YouTube video below."}</span>
                   <input className={field} name="external_url" type="url" defaultValue={work?.external_url ?? ""} placeholder="https://example.org/resource" required={contentKind === "link"} />
                 </label>
-                {contentKind === "work" && (
+                {(section === "work" || section === "resource" || section === "programme") && (
                   <label className="block text-sm font-bold">
                     YouTube video
                     <span className="mt-1 block font-normal text-ink-muted">Optional. Paste a complete YouTube or youtu.be URL.</span>
                     <input className={field} name="youtube_url" type="url" defaultValue={work?.youtube_id ? `https://youtu.be/${work.youtube_id}` : ""} placeholder="https://youtu.be/…" />
                   </label>
                 )}
+                <label className="block text-sm font-bold">Document / brochure URL
+                  <span className="mt-1 block font-normal text-ink-muted">Optional public PDF or supporting document.</span>
+                  <input className={field} name="document_url" type="url" defaultValue={work?.document_url ?? ""} placeholder="https://…" />
+                </label>
+                <label className="block text-sm font-bold">{section === "career" ? "Responsibilities and requirements" : "Contribution and outcomes"}
+                  <textarea className={field} name="outcomes" rows={4} defaultValue={work?.outcomes} />
+                </label>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <label className="block text-sm font-bold">Location / online delivery
+                    <input className={field} name="location" defaultValue={work?.location} />
+                  </label>
+                  {section === "work" ? <label className="block text-sm font-bold">Client / partner
+                    <input className={field} name="client" defaultValue={work?.client} />
+                  </label> : <label className="block text-sm font-bold">{section === "career" ? "Employment type / eligibility" : "Intended audience"}
+                    <input className={field} name="audience" defaultValue={work?.audience} />
+                  </label>}
+                </div>
+                {(section === "programme" || section === "career" || section === "resource") && (
+                  <div className="grid gap-6 sm:grid-cols-3">
+                    <label className="block text-sm font-bold">Start date<input type="date" name="start_date" className={field} defaultValue={work?.start_date ?? ""} /></label>
+                    <label className="block text-sm font-bold">End date<input type="date" name="end_date" className={field} defaultValue={work?.end_date ?? ""} /></label>
+                    <label className="block text-sm font-bold">Application deadline<input type="date" name="deadline" className={field} defaultValue={work?.deadline ?? ""} /></label>
+                  </div>
+                )}
+                {section === "resource" && <p className="text-sm leading-relaxed text-ink-muted">For announcements, use End date to remove the notice from the homepage after that day. Dates are optional for other resources.</p>}
               </div>
             </section>
 
@@ -147,6 +184,15 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                 <input name="published" type="checkbox" defaultChecked={work?.published} className="mt-1 h-4 w-4 accent-brand" />
                 <span><span className="block text-sm font-bold">Publish on website</span><span className="mt-1 block text-xs leading-relaxed text-ink-muted">Uncheck to keep this entry as a draft.</span></span>
               </label>
+              <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
+                <input type="checkbox" name="featured" defaultChecked={work?.featured} className="mt-1 accent-brand" />
+                <span><span className="font-bold">Feature on homepage</span><span className="mt-1 block text-xs text-ink-muted">Published entries can appear in homepage highlights.</span></span>
+              </label>
+              <label className="mt-5 block text-sm font-bold">Status
+                <select className={field} name="status" defaultValue={work?.status ?? "Active"}>
+                  {["Active", "Upcoming", "Open", "Completed", "Closed", "Cancelled"].map((status) => <option key={status}>{status}</option>)}
+                </select>
+              </label>
               <label className="mt-5 block text-sm font-bold">
                 Display order
                 <span className="mt-1 block font-normal text-ink-muted">Lower numbers appear first.</span>
@@ -157,6 +203,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
             <section className="border border-rule bg-white p-6">
               <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Ready to save?</h2>
               <button className="mt-4 w-full rounded-sm bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{work ? `Save ${details.label}` : `Create ${details.label}`}</button>
+              <button name="intent" value="preview" className="mt-3 w-full rounded-sm border border-rule px-5 py-3 text-sm font-semibold">Save and preview</button>
               <Link href={sectionLink} className="mt-3 block w-full rounded-sm border border-rule px-5 py-3 text-center text-sm font-semibold hover:border-brand">Cancel</Link>
               <p className="mt-4 text-xs leading-relaxed text-ink-muted">Required fields are marked with an asterisk. You can edit this entry again at any time.</p>
             </section>

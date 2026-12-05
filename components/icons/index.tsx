@@ -197,6 +197,50 @@ export function ImageIcon(props: IconProps) {
   );
 }
 
+export function MicrophoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="9" y="3" width="6" height="12" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
+    </Icon>
+  );
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m10 9 5 3-5 3Z" />
+    </Icon>
+  );
+}
+
+export function VillageHutIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 64 52" {...props}>
+      <path d="m5 29 20-20 15 1 14 19Zm5 0v16h39V29M23 45V32h10v13M3 46h57" />
+      <path strokeWidth="1" d="m13 27 13-15m-6 15 10-15m-3 15 6-15m1 15 2-15m5 15-2-14m9 14-6-12M12 35l4 3 4-3m15 0 5 3 6-3" />
+      <path d="M56 45V32m0 8-4-4m4 0 4-5" />
+      <circle cx="51" cy="10" r="2.5" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+export function OralMessageIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 64 52" {...props}>
+      <g fill="currentColor" stroke="none">
+        <circle cx="17" cy="12" r="3.4" />
+        <path d="m10 18 12-2-4 10Zm8 8 7 7-13 2Z" />
+        <circle cx="46" cy="14" r="3.4" />
+        <path d="m41 18 12 2-7 8Zm5 10 5 8-12-2Z" />
+      </g>
+      <path d="m12 19-5 9 5 3m9-13 6-2-4-4m-8 22-3 10-5 1m15-11 4 9 4 1M42 20l-6 4 2-9 4-2m9 8 6 7-4 4m-12 2-3 9-4 1m14-9 5 9h5M3 47h57" />
+      <path strokeWidth="1.2" d="m28 8 3-3m-2 6 5-1m-5 4 3 2" />
+    </Icon>
+  );
+}
+
 export function MailIcon(props: IconProps) {
   return (
     <Icon {...props}>

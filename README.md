@@ -37,6 +37,69 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## CMS setup
 
+### Demo content and stress testing
+
+Run `pnpm dev:demo` and open `http://localhost:3100`. This starts a separate
+development build with local dummy content and a scenario switcher. It never
+inserts, updates, or deletes Supabase data, and cannot enable demo content in
+production. Your normal `pnpm dev` continues using real content.
+
+Scenarios: **mixed**, **empty**, **single**, **two**, **long**, **media**, **past**,
+and **drafts**. Samples cover all CMS categories, YouTube, newspaper/article
+links, documents, podcasts, missing optional fields, multilingual text, HTML
+displayed as text, 140-character titles, 360-character summaries, long articles,
+and deliberately unbroken words. Images include landscape JPEG, portrait PNG,
+panoramic WebP, transparent PNG, tiny GIF, and an intentionally missing image.
+External articles and videos are test references; they do not imply DevSolve
+authorship, coverage, endorsement, or affiliation. Demo mode disables analytics
+and marks pages noindex. Use the top scenario controls to explore each state.
+
+`pnpm test` runs validation and content selection tests, including a 2,112-case
+matrix. With the demo server running, `node scripts/check-demo.mjs` runs 94
+read-only HTTP checks. `node scripts/create-demo-images.mjs` regenerates the
+local test images. Authenticated Supabase mutations are intentionally not part
+of these checks: validate uploads, duplicate-slug handling, and persistence in
+a staging project before production use.
+
+### Updating an existing CMS
+
+Homepage publishing:
+
+- **Works:** publish a project and select **Feature on homepage** to prioritise it.
+- **Programmes:** add a Training, Workshop, Event, Show, or other programme with dates.
+  The earliest upcoming programmes appear on the homepage automatically.
+- **Resources → Announcement:** publish a notice for the homepage notice board.
+  Use **End date** to expire it from the board.
+- **Resources → Podcast:** add an episode title, cover image, and a listening URL
+  (Spotify, Apple Podcasts, etc.) or YouTube URL. Episodes appear under Listen & Watch.
+- **Resources → Video:** publish a YouTube video for the video shelf.
+
+Homepage sections without published content are hidden. Existing About, Services,
+Offerings, and Governance pages remain linked throughout the site; the homepage
+now prioritises work, notices, programmes, and media. Podcast, Announcement, Event,
+and Show are categories using migration 0003's existing fields; they need no
+additional database migration.
+
+Run `supabase/migrations/0003_content_library.sql` in the Supabase SQL Editor
+after migrations 0001 and 0002. It preserves existing entries and administrator
+permissions. This adds Works, Programmes, Resources, Careers, and homepage featuring.
+Deploy the code after running the migration. No service-role key is needed.
+
+Editors choose a section, add a category, title, summary and details, attach an
+image, YouTube video or document URL, and save. Entries start as drafts. Use
+**Save and preview** to review saved content; check **Publish on website** when
+ready. **Feature on homepage** prioritises published entries in highlights.
+If no works are featured, the first three published works appear on the homepage.
+Empty homepage sections are hidden. A course category appears publicly only
+after a course has been published. Closed opportunities remain in the archive;
+deadlines are evaluated using the India calendar date. Application and registration
+buttons open the URL entered by the editor; the CMS does not collect applications.
+
+Existing links and images now appear in Resources. The original institutional
+pages remain accessible. All public content gets a detail page and sitemap entry.
+
+### First-time setup
+
 The `/admin` content manager uses Supabase Auth, Postgres, row-level security,
 and Storage. To enable it:
 

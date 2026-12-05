@@ -1,9 +1,12 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { cache } from "react";
+import { getDemoScenario } from "./demo";
+import { getDemoContent } from "./demo-content";
+import type { ContentKind } from "./content-model";
+export type { ContentKind } from "./content-model";
 import { createSupabasePublicClient, createSupabaseServerClient } from "./supabase/server";
 export { youtubeId } from "./cms-utils";
-
-export type ContentKind = "work" | "link" | "image";
 
 export type Work = {
   id: string;
@@ -19,12 +22,29 @@ export type Work = {
   sort_order: number;
   created_at: string;
   updated_at: string;
+  category: string;
+  featured: boolean;
+  status: string;
+  start_date: string | null;
+  end_date: string | null;
+  deadline: string | null;
+  location: string;
+  audience: string;
+  client: string;
+  outcomes: string;
+  document_url: string | null;
 };
 
 const WORK_FIELDS =
-  "id,title,slug,summary,content,image_url,youtube_id,kind,external_url,published,sort_order,created_at,updated_at";
+  "*";
 
-export async function getPublishedWorks(): Promise<Work[]> {
+function normalise(item: Work): Work {
+  return Object.assign({ category: item.kind === "link" ? "Link" : item.kind === "image" ? "Image" : "Project", featured: false, status: "Active", start_date: null, end_date: null, deadline: null, location: "", audience: "", client: "", outcomes: "", document_url: null }, item);
+}
+
+export const getPublishedWorks = cache(async (): Promise<Work[]> => {
+  const scenario = await getDemoScenario();
+  if (scenario) return getDemoContent(scenario).filter((item) => item.published);
   const supabase = createSupabasePublicClient();
   if (!supabase) return [];
 
@@ -35,9 +55,9 @@ export async function getPublishedWorks(): Promise<Work[]> {
     .order("sort_order")
     .order("created_at", { ascending: false });
 
-  if (error) return [];
-  return data as Work[];
-}
+  if (error) throw new Error("Published content is temporarily unavailable.");
+  return (data as Work[]).map(normalise);
+});
 
 export async function requireCmsAdmin() {
   const supabase = await createSupabaseServerClient();
@@ -54,12 +74,13 @@ export async function requireCmsAdmin() {
 
 export async function getAllWorks(): Promise<Work[]> {
   const supabase = await requireCmsAdmin();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("works")
     .select(WORK_FIELDS)
     .order("sort_order")
     .order("updated_at", { ascending: false });
-  return (data ?? []) as Work[];
+  if (error) throw new Error("Content could not be loaded. Check the CMS migrations and try again.");
+  return ((data ?? []) as Work[]).map(normalise);
 }
 
 export async function getWork(id: string): Promise<Work | null> {
@@ -69,6 +90,6 @@ export async function getWork(id: string): Promise<Work | null> {
     .select(WORK_FIELDS)
     .eq("id", id)
     .maybeSingle();
-  return data as Work | null;
+  return data ? normalise(data as Work) : null;
 }
 

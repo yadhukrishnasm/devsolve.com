@@ -1,73 +1,101 @@
+import Image from "next/image";
 import Link from "next/link";
-import { DevSolveMark, MailIcon, MapPinIcon } from "@/components/icons";
-import { HandDrawnDivider } from "@/components/icons/hand-drawn-divider";
+import { DevSolveMark, OralMessageIcon, VillageHutIcon } from "@/components/icons";
 import {
   contactEmail,
   contactEmailHref,
   registeredOfficeAddress,
 } from "@/lib/contact";
 
-const FOOTER_LINKS = [
-  { href: "/about", label: "Who Are We" },
-  { href: "/about#why-are-we-here", label: "Why Are We Here" },
-  { href: "/what-we-do", label: "What Do We Do" },
-  { href: "/what-we-offer", label: "What Do We Offer" },
-  { href: "/how-we-work", label: "How Do We Manage" },
-  { href: "/how-we-work#work-together", label: "Working Together" },
-  { href: "/#contact", label: "Contact Us" },
+const FOOTER_GROUPS = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/works", label: "Our Work" },
+      { href: "/programmes", label: "Programmes" },
+      { href: "/resources", label: "Resources" },
+      { href: "/careers", label: "Careers" },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { href: "/about", label: "Who We Are" },
+      { href: "/what-we-do", label: "What We Do" },
+      { href: "/what-we-offer", label: "What We Offer" },
+      { href: "/how-we-work", label: "How We Work" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { href: "/how-we-work#work-together", label: "Work Together" },
+      { href: "/#contact", label: "Contact Us" },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative pt-14 pb-14">
-      <div className="mx-auto w-full max-w-5xl px-6">
-        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
-          <div className="max-w-xs">
+    <footer className="bg-brand pt-12 text-surface md:pt-16">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
+        <div className="grid gap-12 border-b border-surface/30 pb-12 md:grid-cols-[1.35fr_2fr] lg:gap-20">
+          <div className="max-w-md">
             <div className="flex items-center gap-2">
-              <DevSolveMark className="h-6 w-6 text-brand" />
-              <span className="text-lg font-bold tracking-tight text-brand">
+              <DevSolveMark className="h-7 w-7 text-surface" />
+              <span className="text-2xl font-bold tracking-tight text-surface">
                 DevSolve
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-5 text-base leading-relaxed text-surface/80">
               A global institute for leadership excellence, institutional
               capacity building, and development solutions through knowledge,
               skills, and technology.
             </p>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-7 gap-y-4 md:gap-y-2 text-sm sm:grid-cols-4 md:justify-center">
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-ink-muted transition-colors hover:text-brand"
-              >
-                {link.label}
-              </Link>
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-surface/60 uppercase">
+                  {group.title}
+                </h2>
+                <ul className="mt-5 space-y-3 text-sm">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="text-surface/80 transition-colors hover:text-surface">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </nav>
         </div>
 
-        <div className="relative mt-10 flex flex-col gap-4 pt-8 text-sm text-ink-muted sm:flex-row sm:items-start sm:justify-between">
-          <HandDrawnDivider className="absolute top-0 left-0 h-2 w-full text-rule" />
+        <div className="mt-8 flex flex-col gap-4 text-sm text-surface/70 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-2 max-w-md">
-            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            <VillageHutIcon aria-hidden="true" className="h-auto w-8 shrink-0 text-surface" />
             <span>{registeredOfficeAddress}</span>
           </div>
           <a
             href={contactEmailHref}
-            className="flex items-center gap-2 transition-colors hover:text-brand"
+            className="flex items-center gap-2 transition-colors hover:text-surface"
           >
-            <MailIcon className="h-4 w-4 shrink-0 text-brand" />
+            <OralMessageIcon aria-hidden="true" className="h-auto w-8 shrink-0 text-surface" />
             {contactEmail}
           </a>
         </div>
 
-        <p className="mt-8 text-xs text-ink-muted/70">
+        <p className="mt-6 text-xs text-surface/80">
           © {new Date().getFullYear()} DevSolve. All rights reserved.
         </p>
       </div>
+      <picture className="mt-8 block">
+        <source media="(max-width: 40rem)" srcSet="/art/footer-village-mobile.svg" width={1774} height={832} />
+        <Image src="/art/footer-village.svg" alt="" width={1774} height={615} unoptimized className="block h-auto w-full" />
+      </picture>
     </footer>
   );
 }

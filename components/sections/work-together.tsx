@@ -32,7 +32,6 @@ export default function WorkTogether() {
       }
     >
       <SectionHeading
-        index="6"
         title="How Can We Work Together"
         description={WORK_TOGETHER_INTRO}
       />

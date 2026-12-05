@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { logout } from "./actions";
 import { DeleteContentButton } from "@/components/cms/delete-content-button";
-import { getAllWorks, type ContentKind } from "@/lib/cms";
+import { getAllWorks } from "@/lib/cms";
 import { getSupabaseConfig } from "@/lib/supabase/config";
+import { contentSections, sectionOf } from "@/lib/content-model";
 
 export const metadata = { title: "Content Dashboard" };
 
-const sections: { kind: ContentKind; label: string; singular: string; description: string }[] = [
-  { kind: "work", label: "Works", singular: "work", description: "Publish projects, programmes, publications, stories, and videos." },
-  { kind: "link", label: "Links", singular: "link", description: "Share useful websites, downloads, reports, and external resources." },
-  { kind: "image", label: "Images", singular: "image", description: "Build the public gallery with photographs, artwork, and captions." },
-];
+const sections = contentSections;
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-IN", {
@@ -36,11 +33,9 @@ export default async function AdminPage({
   }
 
   const [items, params] = await Promise.all([getAllWorks(), searchParams]);
-  const section: ContentKind = params.section === "link" || params.section === "image"
-    ? params.section
-    : "work";
+  const section = sectionOf(params.section ?? "work");
   const active = sections.find((item) => item.kind === section)!;
-  const visibleItems = items.filter((item) => item.kind === section);
+  const visibleItems = items.filter((item) => sectionOf(item.kind) === section);
   const published = items.filter((item) => item.published).length;
   const drafts = items.length - published;
 
@@ -54,7 +49,7 @@ export default async function AdminPage({
             <span className="text-sm font-semibold text-ink-muted">Content Management</span>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/works" target="_blank" className="rounded-sm border border-rule bg-white px-4 py-2.5 text-sm font-semibold transition-colors hover:border-brand">View published page ↗</Link>
+            <Link href={active.path} target="_blank" className="rounded-sm border border-rule bg-white px-4 py-2.5 text-sm font-semibold transition-colors hover:border-brand">View website section ↗</Link>
             <form action={logout}>
               <button className="rounded-sm px-4 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:bg-surface-warm hover:text-ink">Sign out</button>
             </form>
@@ -67,7 +62,7 @@ export default async function AdminPage({
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">Administration</p>
             <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Content dashboard</h1>
-            <p className="mt-3 max-w-2xl leading-relaxed text-ink-muted">Create, review, and publish everything that appears on DevSolve’s Work & Resources page.</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-ink-muted">Add content once. Publish it in the right section, and feature selected entries on the homepage.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {sections.map((item) => (
@@ -88,9 +83,9 @@ export default async function AdminPage({
         </section>
 
         <section className="mt-10 overflow-hidden border border-rule bg-white">
-          <nav className="grid border-b border-rule sm:grid-cols-3" aria-label="Content sections">
+          <nav className="grid border-b border-rule sm:grid-cols-2 lg:grid-cols-4" aria-label="Content sections">
             {sections.map((item) => {
-              const count = items.filter((entry) => entry.kind === item.kind).length;
+              const count = items.filter((entry) => sectionOf(entry.kind) === item.kind).length;
               const selected = section === item.kind;
               return (
                 <Link key={item.kind} href={`/admin?section=${item.kind}`} aria-current={selected ? "page" : undefined} className={`border-b-2 px-6 py-5 transition-colors sm:border-b-0 sm:border-r sm:last:border-r-0 ${selected ? "border-brand bg-brand-10" : "border-transparent hover:bg-surface"}`}>

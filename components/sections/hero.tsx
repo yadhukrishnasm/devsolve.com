@@ -1,44 +1,31 @@
-import { WarliGathering } from "@/components/art/warli-gathering";
-import { ArtFrame } from "@/components/ui/art-frame";
+import styles from "@/components/art/hero-artwork.module.css";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-24">
-      <Container className="relative z-10">
-        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
-          <div>
-            <h1 className="text-5xl font-bold leading-[0.95] tracking-tight text-brand sm:text-6xl md:text-7xl">
-              DevSolve
-            </h1>
-
-            <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-ink sm:text-xl md:text-2xl">
-              The Institute for Development and Leadership
-            </p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-              A global institute in evolution, dedicated to providing
-              development solutions through knowledge, skills, and advanced
-              technologies.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <CtaLink href="#contact" variant="primary">
-                Contact Us
-              </CtaLink>
-              <CtaLink href="#who-are-we" variant="underline">
-                Know more about us
-              </CtaLink>
-            </div>
-          </div>
-
-          <ArtFrame
-            art={<WarliGathering className="h-full w-full" />}
-            caption="People coming together under one tree — Warli folk art"
-          />
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <Container className="relative my-auto max-w-5xl px-5 pt-16 pb-10 text-center sm:pt-20 sm:pb-12">
+        <p className={styles.institute}>
+          The Institute for Development and Leadership
+        </p>
+        <h1 id="hero-title" className="mt-4 text-[clamp(3.2rem,8vw,6.5rem)] leading-none font-bold tracking-[-0.055em] text-brand">
+          DevSolve
+        </h1>
+        <p className="mx-auto mt-5 max-w-[53ch] text-[clamp(1rem,1.55vw,1.28rem)] leading-relaxed text-balance text-ink-soft">
+          A global institute in evolution, dedicated to providing
+          development solutions through knowledge, skills, and advanced
+          technologies.
+        </p>
+        <div className="mx-auto mt-8 grid max-w-64 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
+          <CtaLink href="/works" variant="primary" className="justify-center rounded-sm font-semibold">
+            Explore Our Work
+          </CtaLink>
+          <CtaLink href="/programmes" variant="secondary" className="justify-center rounded-sm border-brand/55 text-brand hover:bg-brand-10">
+            Programmes & Events
+          </CtaLink>
         </div>
       </Container>
     </section>
   );
-};
-
-export default Hero;
+}
