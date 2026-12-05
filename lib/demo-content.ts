@@ -51,7 +51,7 @@ export function getDemoContent(scenario: DemoScenario = "mixed"): Work[] {
     make("expired-notice", { kind: "resource", category: "Announcement", title: "Demo: Expired announcement", end_date: date(-1) }),
     make("job", { kind: "career", category: "Job", title: "Demo: Research and programme associate", status: "Open", deadline: date(14), location: "Sample hybrid role, Kerala", audience: "Sample eligibility: relevant degree or equivalent experience", external_url: "https://example.com/demo-application" }),
     make("internship", { kind: "career", category: "Internship", title: "Demo: Internship without an application URL", status: "Open", deadline: date(10), content: "No external application link is provided. The contact fallback should appear." }),
-    make("consultant-opportunity", { kind: "career", category: "Consultancy opportunity", title: "Demo: Closed consultancy opportunity", status: "Closed", external_url: "https://example.com/demo-application" }),
+    make("closed-job", { kind: "career", category: "Job", title: "Demo: Closed job opportunity", status: "Closed", external_url: "https://example.com/demo-application" }),
     make("deadline-today", { kind: "career", category: "Job", title: "Demo: Applications close today", status: "Open", deadline: date(0) }),
     make("deadline-expired", { kind: "career", category: "Job", title: "Demo: Deadline passed", status: "Open", deadline: date(-1), external_url: "https://example.com/demo-application" }),
     ...(["work", "programme", "resource", "career"] as ContentSection[]).map((kind) => make(`private-${kind}`, { kind, category: categories[kind][0], published: false, title: `PRIVATE DRAFT ${kind} — must never appear publicly` })),
@@ -61,6 +61,6 @@ export function getDemoContent(scenario: DemoScenario = "mixed"): Work[] {
   if (scenario === "single" || scenario === "two") return entries.filter((item) => item.published).filter((item, index, list) => list.filter((other) => other.kind === item.kind).indexOf(item) < (scenario === "single" ? 1 : 2));
   if (scenario === "long") return entries.filter((item) => ["long-form", "unicode"].includes(item.slug));
   if (scenario === "media") return entries.filter((item) => item.image_url || item.youtube_id || item.category === "Podcast");
-  if (scenario === "past") return entries.filter((item) => ["past-training", "cancelled-event", "expired-notice", "deadline-expired", "consultant-opportunity"].includes(item.slug));
+  if (scenario === "past") return entries.filter((item) => ["past-training", "cancelled-event", "expired-notice", "deadline-expired", "closed-job"].includes(item.slug));
   return entries;
 }

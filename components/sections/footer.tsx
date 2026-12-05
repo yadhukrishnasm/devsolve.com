@@ -42,8 +42,8 @@ export default function Footer() {
         <div className="grid gap-12 border-b border-surface pb-12 md:grid-cols-[1.35fr_2fr] lg:gap-20">
           <div className="max-w-md">
             <div className="flex items-center gap-2">
-              <DevSolveMark className="h-7 w-7 text-surface" />
-              <span className="text-2xl font-bold tracking-tight text-surface">
+              <DevSolveMark className="h-10 w-10 text-surface" />
+              <span className="text-3xl font-bold tracking-tight text-surface">
                 DevSolve
               </span>
             </div>

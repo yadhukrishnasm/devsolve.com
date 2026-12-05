@@ -21,8 +21,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-surface border-b border-rule">
       <div className="mx-auto flex min-h-20 w-full max-w-7xl items-center justify-between gap-4 px-6 py-4 md:px-10">
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <DevSolveMark className="h-6 w-6 text-brand" />
-          <span className="text-lg font-bold tracking-tight text-brand">
+          <DevSolveMark className="h-9 w-9 text-brand md:h-10 md:w-10" />
+          <span className="text-2xl font-bold tracking-tight text-brand md:text-3xl">
             DevSolve
           </span>
         </Link>

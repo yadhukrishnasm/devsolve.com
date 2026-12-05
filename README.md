@@ -42,7 +42,14 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 Run `pnpm dev:demo` and open `http://localhost:3100`. This starts a separate
 development build with local dummy content and a scenario switcher. It never
 inserts, updates, or deletes Supabase data, and cannot enable demo content in
-production. Your normal `pnpm dev` continues using real content.
+production deployments. Your normal `pnpm dev` continues using real content.
+
+For a Vercel demo preview, keep the Build Command as `pnpm build`. Add
+`CMS_DEMO_MODE=mixed` in the project's environment variables, scoped to
+**Preview** and the **yadhu/cms000** branch, then redeploy that branch.
+Demo mode is allowed in local development and Vercel Preview deployments only;
+it stays disabled when `VERCEL_ENV=production`. Preview builds use the standard
+`.next` output directory; the separate `.next-demo` directory is for local development.
 
 Scenarios: **mixed**, **empty**, **single**, **two**, **long**, **media**, **past**,
 and **drafts**. Samples cover all CMS categories, YouTube, newspaper/article

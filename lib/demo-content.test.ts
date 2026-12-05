@@ -42,5 +42,5 @@ test("content matrix: categories × publishing × status × featured × media", 
       }
     }
   }
-  assert.equal(combinations, 2112);
+  assert.equal(combinations, 2016);
 });
