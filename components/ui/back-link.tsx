@@ -6,7 +6,7 @@ export function BackLink({ href = "/" }: { href?: string }) {
   return (
     <Link
       href={href}
-      className="font-mono inline-block text-xs font-medium tracking-wide text-brand uppercase underline decoration-brand-30 underline-offset-4 transition-colors hover:decoration-brand"
+      className="font-sans inline-block text-xs font-medium tracking-normal text-brand normal-case underline decoration-brand-30 underline-offset-4 transition-colors hover:decoration-brand"
     >
       ← Back home
     </Link>

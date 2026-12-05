@@ -2,16 +2,10 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: min(calc(100svh - 5rem), clamp(38rem, 65vw, 52rem));
-}
-
-.hero::before,
-.hero::after {
-    content: "";
-    display: block;
-    pointer-events: none;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(28rem, 65svh, 38rem);
+    background-color: var(--color-surface);
 }
 
 .institute {
@@ -22,35 +16,13 @@
     color: var(--color-brand);
     font-size: clamp(0.67rem, 0.9vw, 0.8rem);
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: normal;
     line-height: 1.55;
-    text-transform: uppercase;
     text-wrap: balance;
-}
-
-.institute::before,
-.institute::after {
-    content: "";
-    flex: 0 0 clamp(0.85rem, 4vw, 3.25rem);
-    height: 1px;
-    background: var(--color-brand-30);
 }
 
 @media (max-width: 40rem) {
     .hero {
         min-height: auto;
     }
-}
-
-.hero::before {
-    position: absolute;
-    inset: 0 0 auto;
-    aspect-ratio: 1774 / 142;
-    background-image: url("/art/hero-sky.svg");
-}
-
-.hero::after {
-    aspect-ratio: 1726 / 252;
-    flex: none;
-    background-image: url("/art/hero-frieze.svg");
 }

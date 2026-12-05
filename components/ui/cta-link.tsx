@@ -8,7 +8,7 @@ const VARIANT_CLASSES = {
     "border border-rule px-6 py-3 text-base font-medium text-ink transition-colors hover:border-brand hover:text-brand",
   dark: "border border-surface px-6 py-3 text-base font-medium text-surface transition-colors hover:bg-surface hover:text-brand",
   underline:
-    "text-base font-medium text-brand italic underline decoration-brand-30 underline-offset-4 transition-colors hover:decoration-brand",
+    "py-2 text-lg font-medium text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand",
 } as const;
 
 export function CtaLink({

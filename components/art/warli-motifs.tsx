@@ -16,7 +16,7 @@ export function WarliSun(props: SVGProps<SVGSVGElement>) {
       {...props}
     >
       <circle cx="120" cy="95" r="30" />
-      <circle cx="120" cy="95" r="20" strokeWidth="1.2" opacity="0.5" />
+      <circle cx="120" cy="95" r="20" strokeWidth="1.2" />
       {/* rays */}
       <path d="M120 50 L120 34" />
       <path d="M120 140 L120 156" />
@@ -26,18 +26,18 @@ export function WarliSun(props: SVGProps<SVGSVGElement>) {
       <path d="M152 63 L163 52" />
       <path d="M88 127 L77 138" />
       <path d="M152 127 L163 138" />
-      <path d="M103 54 L97 39" strokeWidth="1.4" opacity="0.7" />
-      <path d="M137 54 L143 39" strokeWidth="1.4" opacity="0.7" />
-      <path d="M103 136 L97 151" strokeWidth="1.4" opacity="0.7" />
-      <path d="M137 136 L143 151" strokeWidth="1.4" opacity="0.7" />
+      <path d="M103 54 L97 39" strokeWidth="1.4" />
+      <path d="M137 54 L143 39" strokeWidth="1.4" />
+      <path d="M103 136 L97 151" strokeWidth="1.4" />
+      <path d="M137 136 L143 151" strokeWidth="1.4" />
       {/* birds */}
       <path d="M40 44 Q46 38 52 44 Q58 38 64 44" strokeWidth="1.6" />
       <path d="M176 36 Q182 30 188 36 Q194 30 200 36" strokeWidth="1.6" />
-      <path d="M196 66 Q201 61 206 66 Q211 61 216 66" strokeWidth="1.4" opacity="0.7" />
+      <path d="M196 66 Q201 61 206 66 Q211 61 216 66" strokeWidth="1.4" />
       {/* ground */}
-      <path d="M20 180 Q 70 176 120 180 T 220 180" strokeWidth="1.4" opacity="0.6" />
-      <path d="M50 180 L50 170 M60 180 L60 166 M70 180 L70 171" strokeWidth="1.4" opacity="0.6" />
-      <path d="M170 180 L170 170 M180 180 L180 166 M190 180 L190 171" strokeWidth="1.4" opacity="0.6" />
+      <path d="M20 180 Q 70 176 120 180 T 220 180" strokeWidth="1.4" />
+      <path d="M50 180 L50 170 M60 180 L60 166 M70 180 L70 171" strokeWidth="1.4" />
+      <path d="M170 180 L170 170 M180 180 L180 166 M190 180 L190 171" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -67,8 +67,8 @@ export function WarliTree(props: SVGProps<SVGSVGElement>) {
       <circle cx="92" cy="104" r="4" />
       <circle cx="168" cy="104" r="4" />
       <circle cx="130" cy="38" r="4" />
-      <path d="M112 52 Q118 46 124 52" strokeWidth="1.6" opacity="0.7" />
-      <path d="M138 52 Q144 46 150 52" strokeWidth="1.6" opacity="0.7" />
+      <path d="M112 52 Q118 46 124 52" strokeWidth="1.6" />
+      <path d="M138 52 Q144 46 150 52" strokeWidth="1.6" />
       {/* bird on branch */}
       <path d="M158 60 Q163 55 168 60 Q173 55 178 60" strokeWidth="1.6" />
       {/* tending figure */}
@@ -80,9 +80,9 @@ export function WarliTree(props: SVGProps<SVGSVGElement>) {
       <path d="M62 152 L54 168" />
       <path d="M62 152 L70 168" />
       {/* ground and sprouts */}
-      <path d="M20 185 Q 70 181 120 185 T 220 185" strokeWidth="1.4" opacity="0.6" />
-      <path d="M40 185 L40 175 M48 185 L48 171 M56 185 L56 176" strokeWidth="1.4" opacity="0.6" />
-      <path d="M188 185 L188 175 M196 185 L196 171 M204 185 L204 176" strokeWidth="1.4" opacity="0.6" />
+      <path d="M20 185 Q 70 181 120 185 T 220 185" strokeWidth="1.4" />
+      <path d="M40 185 L40 175 M48 185 L48 171 M56 185 L56 176" strokeWidth="1.4" />
+      <path d="M188 185 L188 175 M196 185 L196 171 M204 185 L204 176" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -117,9 +117,9 @@ export function WarliVillage(props: SVGProps<SVGSVGElement>) {
       <circle cx="40" cy="42" r="12" strokeWidth="1.8" />
       <path d="M40 26 L40 20 M40 58 L40 64 M24 42 L18 42 M56 42 L62 42" strokeWidth="1.4" />
       <path d="M150 38 Q155 33 160 38 Q165 33 170 38" strokeWidth="1.6" />
-      <path d="M180 52 Q185 47 190 52 Q195 47 200 52" strokeWidth="1.4" opacity="0.7" />
+      <path d="M180 52 Q185 47 190 52 Q195 47 200 52" strokeWidth="1.4" />
       {/* ground */}
-      <path d="M14 186 Q 70 182 120 186 T 226 186" strokeWidth="1.4" opacity="0.6" />
+      <path d="M14 186 Q 70 182 120 186 T 226 186" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -160,7 +160,7 @@ export function WarliDancers(props: SVGProps<SVGSVGElement>) {
       <circle cx="120" cy="30" r="10" strokeWidth="1.8" />
       <path d="M120 16 L120 10 M120 44 L120 50 M106 30 L100 30 M134 30 L140 30" strokeWidth="1.4" />
       {/* ground */}
-      <path d="M14 156 Q 70 152 120 156 T 226 156" strokeWidth="1.4" opacity="0.6" />
+      <path d="M14 156 Q 70 152 120 156 T 226 156" strokeWidth="1.4" />
       {/* drummers' dots — rhythm marks */}
       <circle cx="50" cy="170" r="1.6" fill="currentColor" stroke="none" />
       <circle cx="90" cy="174" r="1.6" fill="currentColor" stroke="none" />

@@ -2,8 +2,9 @@ import Link from "next/link";
 import { saveWork } from "@/app/admin/actions";
 import type { ContentKind, Work } from "@/lib/cms";
 import { categories, contentSections, sectionOf } from "@/lib/content-model";
+import { MAIN_AREAS } from "@/lib/content/main-areas";
 
-const field = "mt-2 w-full rounded-sm border border-rule bg-white px-4 py-3 text-base font-normal outline-none transition-colors placeholder:text-ink-muted/60 focus:border-brand focus:ring-1 focus:ring-brand";
+const field = "mt-2 w-full rounded-sm border border-rule bg-surface px-4 py-3 text-base font-normal outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-1 focus:ring-brand";
 
 const copy: Record<ContentKind, { label: string; title: string; description: string }> = {
   work: {
@@ -34,7 +35,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
   const sectionLink = `/admin?section=${section}`;
 
   return (
-    <main className="min-h-screen bg-[#f5f1e8]">
+    <main className="min-h-screen bg-surface">
       <header className="border-b border-rule bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-10">
           <div className="flex items-center gap-3 text-sm">
@@ -44,27 +45,27 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
             <span className="text-ink-muted">/</span>
             <span className="font-semibold">{work ? "Edit" : "Create"}</span>
           </div>
-          <Link href={sectionLink} className="rounded-sm border border-rule bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand">Cancel and return</Link>
+          <Link href={sectionLink} className="rounded-sm border border-rule bg-surface px-4 py-2.5 text-sm font-semibold hover:border-brand">Cancel and return</Link>
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-14">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">{work ? `Editing ${details.label}` : `New ${details.label}`}</p>
+          <p className="font-sans text-xs normal-case tracking-normal text-brand">{work ? `Editing ${details.label}` : `New ${details.label}`}</p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">{work ? work.title : `Create a new ${details.label}`}</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{details.description}</p>
         </div>
 
-        {error && <div role="alert" className="mt-8 border-l-4 border-brand bg-brand-10 px-5 py-4 text-sm font-medium text-brand">{error}</div>}
+        {error && <div role="alert" className="mt-8 border-l-4 border-brand bg-surface px-5 py-4 text-sm font-medium text-brand">{error}</div>}
 
         <form action={saveWork} className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_280px]" encType="multipart/form-data">
           {work && <input type="hidden" name="id" value={work.id} />}
           <input type="hidden" name="kind" value={contentKind} />
 
           <div className="space-y-6">
-            <section className="border border-rule bg-white p-6 md:p-8">
+            <section className="border border-rule bg-surface p-6 md:p-8">
               <div className="border-b border-rule pb-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 1</p>
+                <p className="font-sans text-xs normal-case tracking-normal text-brand">Step 1</p>
                 <h2 className="mt-2 text-2xl font-bold">Basic information</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">Give visitors a clear reason to open and understand this content.</p>
               </div>
@@ -75,6 +76,15 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                   </select>
                   {section === "resource" && <span className="mt-2 block font-normal leading-relaxed text-ink-muted">Choose Announcement for the homepage notice board, or Podcast for an episode in Listen & Watch.</span>}
                 </label>
+                {section === "work" && (
+                  <label className="block text-sm font-bold">Main area of work
+                    <span className="mt-1 block font-normal text-ink-muted">Connect this entry to the relevant homepage area.</span>
+                    <select name="focus_area" className={field} defaultValue={work?.focus_area ?? ""}>
+                      <option value="">Not assigned</option>
+                      {MAIN_AREAS.map((area) => <option key={area.id} value={area.id}>{area.title}</option>)}
+                    </select>
+                  </label>
+                )}
                 <label className="block text-sm font-bold">
                   Title <span className="text-brand">*</span>
                   <span className="mt-1 block font-normal text-ink-muted">Use a short, descriptive name that makes sense out of context.</span>
@@ -83,9 +93,9 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                 <label className="block text-sm font-bold">
                   Page identifier <span className="text-brand">*</span>
                   <span className="mt-1 block font-normal text-ink-muted">Lowercase words separated by hyphens. Used for direct links.</span>
-                  <div className="mt-2 flex rounded-sm border border-rule bg-white focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
-                    <span className="border-r border-rule bg-surface px-4 py-3 font-mono text-sm text-ink-muted">{sectionInfo.path}/</span>
-                    <input className="min-w-0 flex-1 px-4 py-3 font-mono text-sm outline-none" name="slug" defaultValue={work?.slug} required maxLength={100} placeholder="community-leadership" pattern="[a-z0-9-]+" />
+                  <div className="mt-2 flex rounded-sm border border-rule bg-surface focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
+                    <span className="border-r border-rule bg-surface px-4 py-3 font-sans text-sm text-ink-muted">{sectionInfo.path}/</span>
+                    <input className="min-w-0 flex-1 px-4 py-3 font-sans text-sm outline-none" name="slug" defaultValue={work?.slug} required maxLength={100} placeholder="community-leadership" pattern="[a-z0-9-]+" />
                   </div>
                 </label>
                 <label className="block text-sm font-bold">
@@ -96,9 +106,9 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
               </div>
             </section>
 
-            <section className="border border-rule bg-white p-6 md:p-8">
+            <section className="border border-rule bg-surface p-6 md:p-8">
               <div className="border-b border-rule pb-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 2</p>
+                <p className="font-sans text-xs normal-case tracking-normal text-brand">Step 2</p>
                 <h2 className="mt-2 text-2xl font-bold">Content and destination</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">Add the supporting detail and where visitors should go next.</p>
               </div>
@@ -148,9 +158,9 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
               </div>
             </section>
 
-            <section className="border border-rule bg-white p-6 md:p-8">
+            <section className="border border-rule bg-surface p-6 md:p-8">
               <div className="border-b border-rule pb-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-brand">Step 3</p>
+                <p className="font-sans text-xs normal-case tracking-normal text-brand">Step 3</p>
                 <h2 className="mt-2 text-2xl font-bold">Image</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{contentKind === "image" ? "An image is required for gallery entries." : "Add an optional cover image to improve visual recognition."}</p>
               </div>
@@ -165,7 +175,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
                 <label className="block text-sm font-bold">
                   Upload an image
                   <span className="mt-1 block font-normal text-ink-muted">JPG, PNG, WebP, or GIF. Maximum 5 MB.</span>
-                  <input className={`${field} file:mr-3 file:border-0 file:bg-surface-warm file:px-3 file:py-2 file:text-sm file:font-semibold`} name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+                  <input className={`${field} file:mr-3 file:border-0 file:bg-surface file:px-3 file:py-2 file:text-sm file:font-semibold`} name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
                 </label>
                 <label className="block text-sm font-bold">
                   Or use an image URL
@@ -177,7 +187,7 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-6">
-            <section className="border border-rule bg-white p-6">
+            <section className="border border-rule bg-surface p-6">
               <h2 className="text-lg font-bold">Publishing</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">Choose whether this entry is public now or saved privately as a draft.</p>
               <label className="mt-5 flex cursor-pointer items-start gap-3 border border-rule bg-surface p-4">
@@ -200,9 +210,9 @@ export function WorkForm({ work, error, kind = "work" }: { work?: Work | null; e
               </label>
             </section>
 
-            <section className="border border-rule bg-white p-6">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Ready to save?</h2>
-              <button className="mt-4 w-full rounded-sm bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{work ? `Save ${details.label}` : `Create ${details.label}`}</button>
+            <section className="border border-rule bg-surface p-6">
+              <h2 className="text-sm font-bold normal-case tracking-normal text-ink-muted">Ready to save?</h2>
+              <button className="mt-4 w-full rounded-sm bg-brand px-5 py-3 font-semibold text-surface transition-colors hover:bg-brand-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{work ? `Save ${details.label}` : `Create ${details.label}`}</button>
               <button name="intent" value="preview" className="mt-3 w-full rounded-sm border border-rule px-5 py-3 text-sm font-semibold">Save and preview</button>
               <Link href={sectionLink} className="mt-3 block w-full rounded-sm border border-rule px-5 py-3 text-center text-sm font-semibold hover:border-brand">Cancel</Link>
               <p className="mt-4 text-xs leading-relaxed text-ink-muted">Required fields are marked with an asterisk. You can edit this entry again at any time.</p>

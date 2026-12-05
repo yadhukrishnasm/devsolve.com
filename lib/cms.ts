@@ -33,13 +33,14 @@ export type Work = {
   client: string;
   outcomes: string;
   document_url: string | null;
+  focus_area: string;
 };
 
 const WORK_FIELDS =
   "*";
 
 function normalise(item: Work): Work {
-  return Object.assign({ category: item.kind === "link" ? "Link" : item.kind === "image" ? "Image" : "Project", featured: false, status: "Active", start_date: null, end_date: null, deadline: null, location: "", audience: "", client: "", outcomes: "", document_url: null }, item);
+  return Object.assign({ category: item.kind === "link" ? "Link" : item.kind === "image" ? "Image" : "Project", featured: false, status: "Active", start_date: null, end_date: null, deadline: null, location: "", audience: "", client: "", outcomes: "", document_url: null, focus_area: "" }, item);
 }
 
 export const getPublishedWorks = cache(async (): Promise<Work[]> => {

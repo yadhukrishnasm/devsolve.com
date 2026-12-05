@@ -14,12 +14,13 @@ export function ContentDetail({ item, preview = false }: { item: Work; preview?:
   const actionable = section === "career" || section === "programme";
   const facts = [["Client / partner", item.client], ["Location", item.location], ["Audience / eligibility", item.audience], ["Start date", item.start_date], ["End date", item.end_date], ["Application deadline", item.deadline], ["Status", actionable && closed ? "Closed" : item.status]].filter(([, value]) => value);
   return <><Navbar /><main className="pb-24"><Container>
-    <div className="pt-10 md:pt-14"><Link href={preview ? `/admin/works/${item.id}` : config.path} className="font-mono text-xs uppercase tracking-wide text-brand underline underline-offset-4">← {preview ? "Return to editor" : `All ${config.label.toLowerCase()}`}</Link></div>
+    <div className="pt-10 md:pt-14"><Link href={preview ? `/admin/works/${item.id}` : config.path} className="font-sans text-xs normal-case tracking-normal text-brand underline underline-offset-4">← {preview ? "Return to editor" : `All ${config.label.toLowerCase()}`}</Link></div>
     {preview && <p role="status" className="mt-6 border border-dashed border-brand p-4 text-sm text-brand">Saved preview · {item.published ? "Published" : "Draft — visible to administrators only"}</p>}
-    <p className="mt-8 font-mono text-xs uppercase tracking-wide text-brand">{item.category}</p>
+    <p className="mt-8 font-sans text-xs normal-case tracking-normal text-brand">{item.category}</p>
     <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">{item.title}</h1>
     <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{item.summary}</p>
-    {item.image_url && <div className="mt-8 max-w-3xl border border-dashed border-rule">
+    {section === "career" && <p className="mt-5 text-lg font-medium text-neutral-600">Posted <time dateTime={item.created_at}>{new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(item.created_at))}</time></p>}
+    {section !== "career" && item.image_url && <div className="mt-8 max-w-3xl border border-dashed border-rule">
       <ContentImage src={item.image_url} alt={item.title} className="max-h-[32rem] min-h-40 w-full object-contain" />
     </div>}
     <dl className="mt-8 grid max-w-3xl gap-5 border-y border-rule py-6 sm:grid-cols-2">{facts.map(([label, value]) => <div key={label}><dt className="text-sm font-semibold text-brand">{label}</dt><dd className="mt-1 text-base text-ink-soft">{value}</dd></div>)}</dl>

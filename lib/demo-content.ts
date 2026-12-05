@@ -17,14 +17,14 @@ export function getDemoContent(scenario: DemoScenario = "mixed"): Work[] {
     content: "This entry is demonstration content. Replace it with real editorial content before publication.",
     kind: "work", category: "Project", published: true, featured: false, status: "Active",
     sort_order: 0, image_url: null, youtube_id: null, external_url: null, document_url: null,
-    start_date: null, end_date: null, deadline: null, location: "", audience: "", client: "", outcomes: "",
+    start_date: null, end_date: null, deadline: null, location: "", audience: "", client: "", outcomes: "", focus_area: "",
     created_at: `${date(-7)}T12:00:00Z`, updated_at: `${date(0)}T12:00:00Z`, ...values,
   });
   const entries = [
-    make("community-leadership", { title: "Demo: Community leadership in practice", featured: true, image_url: "/demo-images/landscape.jpg", client: "Sample community partner", location: "Thiruvananthapuram, Kerala", outcomes: "Sample outcome: a clearer local action plan.\nSample contribution: research, workshops, and advisory support." }),
-    make("consultancy", { title: "Demo: Consultancy for evidence-based local planning", category: "Consultancy", image_url: "/demo-images/portrait.png", featured: true, external_url: "https://www.un.org/en/desa-en/the-power-of-we" }),
-    make("research", { title: "Demo: Research without a cover image", category: "Research", content: "", summary: "An intentionally minimal entry: no image, video, partner, location, document, or long description." }),
-    make("capacity-building", { title: "Demo: A completed capacity-building assignment", category: "Training & Capacity Building", status: "Completed", image_url: "/demo-images/panorama.webp" }),
+    make("community-leadership", { title: "Demo: Community leadership in practice", featured: true, focus_area: "local-governance", image_url: "/demo-images/landscape.jpg", client: "Sample community partner", location: "Thiruvananthapuram, Kerala", outcomes: "Sample outcome: a clearer local action plan.\nSample contribution: research, workshops, and advisory support." }),
+    make("consultancy", { title: "Demo: Consultancy for evidence-based local planning", category: "Consultancy", focus_area: "technology-innovation", image_url: "/demo-images/portrait.png", featured: true, external_url: "https://www.un.org/en/desa-en/the-power-of-we" }),
+    make("research", { title: "Demo: Research without a cover image", category: "Research", focus_area: "climate-disaster", content: "", summary: "An intentionally minimal entry: no image, video, partner, location, document, or long description." }),
+    make("capacity-building", { title: "Demo: A completed capacity-building assignment", category: "Training & Capacity Building", focus_area: "education-skills-leadership", status: "Completed", image_url: "/demo-images/panorama.webp" }),
     make("long-form", { title: "DevelopmentWithoutSpaces".repeat(6).slice(0, 140), summary: "A".repeat(360), content: Array.from({ length: 45 }, (_, i) => `Paragraph ${i + 1}: This is sample long-form content. Development practice connects research, local knowledge, participation, and practical tools. This paragraph tests comfortable reading, consistent spacing, and page length across mobile and desktop screens.`).join("\n\n") + "\n\n" + "UnbrokenText".repeat(100), location: "LocationWithoutSpaces".repeat(15), client: "PartnerWithoutSpaces".repeat(15), outcomes: "OutcomeWithoutSpaces".repeat(100) }),
     make("unicode", { title: "Demo: കേരളം · स्थानीय शासन · community & ‘participation’", summary: "Multilingual text, punctuation, emoji 🌿, and symbols: < > & \" ‘ ’ — should display as text.", content: "<script>alert('demo')</script>\n<img src=x onerror=alert('demo')>\nThese strings must remain harmless visible text." }),
     ...categories.programme.map((category, index) => make(`programme-${index}`, {

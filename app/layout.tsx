@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { JetBrains_Mono, Noto_Sans } from "next/font/google";
+import { Noto_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { registeredOfficeAddress } from "@/lib/contact";
 import { siteUrl, siteDescription } from "@/lib/site";
@@ -69,20 +69,13 @@ const notoSans = Noto_Sans({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${notoSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={notoSans.variable}>
       <body className="min-h-screen text-ink antialiased" style={{ overflowWrap: "anywhere" }}>
         <DemoBanner />
         {children}

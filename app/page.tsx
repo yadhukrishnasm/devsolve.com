@@ -1,8 +1,9 @@
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/sections/footer";
 import Hero from "@/components/sections/hero";
-import { HomeContent } from "@/components/sections/content-highlights";
+import { HomeContent, PriorityNotices } from "@/components/sections/content-highlights";
 import WhoAreWe from "@/components/sections/who-are-we";
+import { MainAreas } from "@/components/sections/main-areas";
 import WorkTogether from "@/components/sections/work-together";
 import { Navbar } from "@/components/structure/navbar";
 import { StructuredData } from "@/components/structured-data";
@@ -25,7 +26,9 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
+        <PriorityNotices />
         <WhoAreWe />
+        <MainAreas />
         <HomeContent />
         <WorkTogether />
         <Contact />

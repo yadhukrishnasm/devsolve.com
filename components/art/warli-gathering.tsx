@@ -28,7 +28,7 @@ export function WarliGathering(props: SVGProps<SVGSVGElement>) {
       <circle cx="120" cy="42" r="3" />
 
       {/* ground */}
-      <path d="M14 195 Q 60 192 120 195 T 226 195" strokeWidth="1.4" opacity="0.6" />
+      <path d="M14 195 Q 60 192 120 195 T 226 195" strokeWidth="1.4" />
 
       {/* gathered figures */}
       <circle cx="42" cy="150" r="2.7" />

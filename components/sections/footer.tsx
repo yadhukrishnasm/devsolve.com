@@ -39,7 +39,7 @@ export default function Footer() {
   return (
     <footer className="bg-brand pt-12 text-surface md:pt-16">
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
-        <div className="grid gap-12 border-b border-surface/30 pb-12 md:grid-cols-[1.35fr_2fr] lg:gap-20">
+        <div className="grid gap-12 border-b border-surface pb-12 md:grid-cols-[1.35fr_2fr] lg:gap-20">
           <div className="max-w-md">
             <div className="flex items-center gap-2">
               <DevSolveMark className="h-7 w-7 text-surface" />
@@ -47,7 +47,7 @@ export default function Footer() {
                 DevSolve
               </span>
             </div>
-            <p className="mt-5 text-base leading-relaxed text-surface/80">
+            <p className="mt-5 text-base leading-relaxed text-surface">
               A global institute for leadership excellence, institutional
               capacity building, and development solutions through knowledge,
               skills, and technology.
@@ -57,13 +57,13 @@ export default function Footer() {
           <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
-                <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-surface/60 uppercase">
+                <h2 className="font-sans text-xs font-medium tracking-normal text-surface normal-case">
                   {group.title}
                 </h2>
                 <ul className="mt-5 space-y-3 text-sm">
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="text-surface/80 transition-colors hover:text-surface">
+                      <Link href={link.href} className="text-surface transition-colors hover:text-surface">
                         {link.label}
                       </Link>
                     </li>
@@ -74,7 +74,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 text-sm text-surface/70 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 text-sm text-surface sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-2 max-w-md">
             <VillageHutIcon aria-hidden="true" className="h-auto w-8 shrink-0 text-surface" />
             <span>{registeredOfficeAddress}</span>
@@ -88,14 +88,13 @@ export default function Footer() {
           </a>
         </div>
 
-        <p className="mt-6 text-xs text-surface/80">
+        <p className="mt-6 text-xs text-surface">
           © {new Date().getFullYear()} DevSolve. All rights reserved.
         </p>
       </div>
-      <picture className="mt-8 block">
-        <source media="(max-width: 40rem)" srcSet="/art/footer-village-mobile.svg" width={1774} height={832} />
+      <div className="mt-8 block">
         <Image src="/art/footer-village.svg" alt="" width={1774} height={615} unoptimized className="block h-auto w-full" />
-      </picture>
+      </div>
     </footer>
   );
 }

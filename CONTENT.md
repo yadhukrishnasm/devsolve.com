@@ -171,3 +171,13 @@ Three placeholder cards: programme launch announcements, research publications &
 - Newsroom content once programmes launch.
 - Real contact email/phone, replacing the `connect@devsolve.com` placeholder.
 - One-pager PDF for the Get Involved section.
+
+---
+
+## Homepage story and areas of work
+
+The homepage presents DevSolve through four main areas: Local Governance & Sustainable Development; Education, Skills & Leadership; Technology & Innovation; and Climate Resilience & Disaster Management. Research, training, technology, and advisory support are the methods used across these areas.
+
+CMS work entries can be assigned to one of these areas. Up to two relevant entries then appear within that area on the homepage. Featured work remains a separate editorial selection.
+
+The homepage order is: purpose, important current updates (only when any exist), what DevSolve stands for, the four areas and their related work, featured work, active programmes and resources, ways to work together, and contact.

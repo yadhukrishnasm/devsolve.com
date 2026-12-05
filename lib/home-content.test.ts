@@ -10,7 +10,7 @@ function entry(id: string, changes: Partial<Work> = {}): Work {
     status: "Active", deadline: null, start_date: null, end_date: null,
     created_at: "2026-12-01T00:00:00Z", updated_at: "2026-12-01T00:00:00Z",
     location: "", audience: "", client: "", outcomes: "", image_url: null,
-    youtube_id: null, external_url: null, document_url: null, ...changes,
+    youtube_id: null, external_url: null, document_url: null, focus_area: "", ...changes,
   };
 }
 

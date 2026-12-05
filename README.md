@@ -66,6 +66,7 @@ a staging project before production use.
 Homepage publishing:
 
 - **Works:** publish a project and select **Feature on homepage** to prioritise it.
+  Assign a **Main area of work** to place it inside the matching homepage story card.
 - **Programmes:** add a Training, Workshop, Event, Show, or other programme with dates.
   The earliest upcoming programmes appear on the homepage automatically.
 - **Resources → Announcement:** publish a notice for the homepage notice board.
@@ -80,9 +81,10 @@ now prioritises work, notices, programmes, and media. Podcast, Announcement, Eve
 and Show are categories using migration 0003's existing fields; they need no
 additional database migration.
 
-Run `supabase/migrations/0003_content_library.sql` in the Supabase SQL Editor
-after migrations 0001 and 0002. It preserves existing entries and administrator
-permissions. This adds Works, Programmes, Resources, Careers, and homepage featuring.
+Run the files in `supabase/migrations/` in numerical order in the Supabase SQL Editor.
+They preserve existing entries and administrator permissions. Migration 0003 adds
+Works, Programmes, Resources, Careers, and homepage featuring; migration 0004 connects
+work entries to the four homepage areas of work.
 Deploy the code after running the migration. No service-role key is needed.
 
 Editors choose a section, add a category, title, summary and details, attach an

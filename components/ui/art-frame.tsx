@@ -19,13 +19,13 @@ export function ArtFrame({
     <div className={className}>
       <div
         className={cn(
-          "relative flex items-center justify-center overflow-hidden border border-rule bg-box-2 p-10 text-brand",
+          "relative flex items-center justify-center overflow-hidden bg-brand/[0.04] p-8 text-brand md:p-12",
           aspect,
         )}
       >
         {art}
       </div>
-      <p className="font-mono mt-3 text-xs tracking-wide text-ink-muted uppercase">
+      <p className="mt-3 text-sm leading-relaxed text-brand/75">
         {caption}
       </p>
     </div>

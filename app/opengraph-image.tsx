@@ -35,7 +35,7 @@ export default function OpengraphImage() {
             fontSize: 56,
             lineHeight: 1.2,
             fontWeight: 400,
-            color: "#141414",
+            color: "#7A2626",
             maxWidth: 900,
           }}
         >

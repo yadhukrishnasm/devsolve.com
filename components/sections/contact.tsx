@@ -12,32 +12,32 @@ export default function Contact() {
   return (
     <SectionShell
       id="contact"
-      className="border-t border-rule bg-surface-warm text-ink"
+      className="bg-surface text-ink"
       dividerClassName="hidden"
     >
-      <Container>
+      <Container className="max-w-7xl px-6 md:px-10">
         <SectionHeading
-          title="How Can We Be Contacted"
-          description="Write to us or visit our registered office. We would be glad to hear from you."
+          title="Let's start a conversation."
+          description="Have a question or an idea? We'd be glad to hear from you."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="flex items-center gap-3 border border-brand/20 bg-surface p-4 lg:gap-5 lg:p-6">
+          <div className="flex items-start gap-5 py-4">
             <VillageHutIcon aria-hidden="true" className="h-auto w-14 shrink-0 text-brand sm:w-20 lg:w-24" />
             <div className="min-w-0">
               <p className="text-lg font-semibold">Registered Office</p>
-              <p className="mt-2 wrap-anywhere text-base leading-relaxed text-ink-soft">
+              <p className="mt-2 wrap-anywhere text-lg leading-relaxed text-brand/80">
                 {registeredOfficeAddress}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3 border border-brand/20 bg-surface p-4 lg:gap-5 lg:p-6">
+          <div className="flex items-start gap-5 py-4">
             <OralMessageIcon aria-hidden="true" className="h-auto w-14 shrink-0 text-brand sm:w-20 lg:w-24" />
             <div className="min-w-0">
               <p className="text-lg font-semibold">Email</p>
               <a
                 href={contactEmailHref}
-                className="mt-2 inline-block max-w-full wrap-anywhere text-base text-brand underline underline-offset-4 hover:decoration-2"
+                className="mt-2 inline-block max-w-full wrap-anywhere text-xl text-brand underline underline-offset-4 hover:decoration-2"
               >
                 {contactEmail}
               </a>

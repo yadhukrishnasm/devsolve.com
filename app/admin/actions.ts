@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireCmsAdmin, youtubeId } from "@/lib/cms";
 import { categories, sectionOf, type ContentKind } from "@/lib/content-model";
 import { validHttpUrl, validDate, imageUploadError, textFieldsValid } from "@/lib/cms-utils";
+import { MAIN_AREA_IDS } from "@/lib/content/main-areas";
 
 function message(path: string, kind: "error" | "success", value: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(value)}`);
@@ -63,9 +64,11 @@ export async function saveWork(form: FormData) {
   const category = text(form, "category") || categories[section][0];
   const documentUrl = text(form, "document_url") || null;
   const status = text(form, "status") || "Active";
+  const focusArea = text(form, "focus_area");
   if (!["Active", "Upcoming", "Open", "Completed", "Closed", "Cancelled"].includes(status))
     message(returnPath, "error", "Choose a valid publication status.");
   if (!categories[section].includes(category)) message(returnPath, "error", "Choose a valid content category.");
+  if (focusArea && !MAIN_AREA_IDS.includes(focusArea)) message(returnPath, "error", "Choose a valid area of work.");
   if (!validHttpUrl(documentUrl ?? "")) message(returnPath, "error", "Document URL must use http or https.");
   const dates = Object.fromEntries(["start_date", "end_date", "deadline"].map((name) => [name, text(form, name) || null]));
   for (const value of Object.values(dates)) {
@@ -123,6 +126,7 @@ export async function saveWork(form: FormData) {
     client: text(form, "client"),
     outcomes: text(form, "outcomes"),
     document_url: documentUrl,
+    focus_area: section === "work" ? focusArea : "",
     published: form.get("published") === "on",
     sort_order: Number.parseInt(text(form, "sort_order") || "0", 10) || 0,
     updated_at: new Date().toISOString(),

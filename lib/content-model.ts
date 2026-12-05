@@ -12,7 +12,7 @@ export const categories: Record<ContentSection, readonly string[]> = {
   work: ["Project", "Consultancy", "Research", "Training & Capacity Building"],
   programme: ["Training", "Workshop", "Seminar", "Webinar", "Course", "Conference", "Event", "Show"],
   resource: ["Publication", "Report", "Link", "Video", "Image", "Podcast", "Announcement"],
-  career: ["Job", "Internship", "Consultancy opportunity"],
+  career: ["Job", "Internship"],
 };
 
 export function sectionOf(kind: string): ContentSection {

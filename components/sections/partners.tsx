@@ -18,7 +18,7 @@ export default function Partners() {
               className="flex aspect-square flex-col items-center justify-center gap-2 border border-dashed border-rule text-ink-muted"
             >
               <BuildingIcon className="h-8 w-8" strokeWidth={1.2} />
-              <span className="text-xs tracking-wide uppercase">
+              <span className="text-xs tracking-normal normal-case">
                 Partner logo
               </span>
             </div>

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { HandDrawnDivider } from "@/components/icons/hand-drawn-divider";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 
@@ -22,9 +21,8 @@ export function SplitSection({
 }) {
   return (
     <section id={id} className={cn("relative py-20 md:py-28", className)}>
-      <HandDrawnDivider className="absolute top-0 left-0 h-2.5 w-full text-rule" />
-      <Container>
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+      <Container className="max-w-7xl px-6 md:px-10">
+        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
           <div className={cn(reverse && "md:order-2")}>{children}</div>
           <div className={cn(reverse && "md:order-1")}>{visual}</div>
         </div>

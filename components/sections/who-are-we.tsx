@@ -1,47 +1,40 @@
 import { PookalamMotif } from "@/components/art/pookalam-motif";
 import { ArtFrame } from "@/components/ui/art-frame";
 import { CtaLink } from "@/components/ui/cta-link";
-import { IndexList } from "@/components/ui/index-list";
-import { IndexRow } from "@/components/ui/index-row";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SplitSection } from "@/components/ui/split-section";
-import { ORIGIN_STORY } from "@/lib/content/who-we-are";
-import { FOCUS_AREAS } from "@/lib/content/focus-areas";
+import { PILLARS } from "@/lib/content/who-we-are";
 
 export default function WhoAreWe() {
   return (
     <SplitSection
       id="who-are-we"
+      className="bg-surface"
       visual={
         <div>
-          <p className="text-lg font-semibold text-ink">
-            Our key areas of work
-          </p>
-          <IndexList className="mt-4">
-            {FOCUS_AREAS.slice(0, 5).map((area, i) => (
-              <IndexRow
-                key={area.slug}
-                number={String(i + 1)}
-                title={area.name}
-                href="/about"
-              />
+          <h3 className="text-2xl font-semibold text-brand">How we create change</h3>
+          <ul className="mt-6 space-y-7">
+            {PILLARS.map((pillar) => (
+              <li key={pillar.name}>
+                <div>
+                  <p className="text-xl font-semibold text-ink">{pillar.name}</p>
+                  <p className="mt-2 text-lg leading-relaxed text-brand/80">{pillar.description}</p>
+                </div>
+              </li>
             ))}
-          </IndexList>
-          <CtaLink href="/about" variant="underline" className="mt-6">
-            See all nine areas →
-          </CtaLink>
+          </ul>
         </div>
       }
     >
       <SectionHeading
-        title="Who Are We"
-        description={ORIGIN_STORY[0]}
+        title="Knowledge should lead to action."
+        description="We bring research, learning, and technology together to build capable leaders and stronger institutions. Grounded in local realities. Connected to global knowledge."
       />
       <CtaLink href="/about" variant="underline" className="mt-6">
-        Read More →
+        Discover our story →
       </CtaLink>
       <ArtFrame
-        className="mt-10 max-w-sm"
+        className="mt-10 max-w-lg"
         aspect="aspect-[3/2]"
         art={<PookalamMotif className="h-full w-full" />}
         caption="Pookalam — a welcome laid in flowers"
