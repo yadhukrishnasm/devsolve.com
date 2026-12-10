@@ -1,45 +1,17 @@
-import { BookOpenIcon, CpuIcon, GraduationCapIcon, HandshakeIcon } from "@/components/icons";
-
-export const PILLARS = [
-  {
-    name: "Research & Knowledge",
-    icon: BookOpenIcon,
-    description:
-      "Evidence-based policy analysis and action research across local, national, and global governance.",
-  },
-  {
-    name: "Training & Capacity Building",
-    icon: GraduationCapIcon,
-    description:
-      "Online, offline, and blended learning with continuous handholding for sustained impact.",
-  },
-  {
-    name: "Technology & Innovation",
-    icon: CpuIcon,
-    description:
-      "AI, data systems, and digital tools built for local governance and development delivery.",
-  },
-  {
-    name: "Advisory & Consulting",
-    icon: HandshakeIcon,
-    description:
-      "Consultancy support for governments and organisations addressing complex development issues.",
-  },
-] as const;
-
-// Full origin story — the homepage shows a short version; /about shows
-// this in full.
+// Institutional copy for the About page.
 export const ORIGIN_STORY = [
-  "A few of us — the young, the middle-aged, and the old — sat over cups of tea and coffee, several times, over a period, and then zeroed in on this: build up a forward-looking and pioneering institution committed to nurturing leadership excellence, strengthening institutional capacities, and advancing research, training, and innovation, both within India and in the international arena.",
-  "It is a global institute in evolution, dedicated to providing development solutions through knowledge, skills, and advanced technologies. DevSolve operates as a hybrid — part research institute, part training academy, part technology lab, and part advisory practice.",
+  "DevSolve — The Institute for Development and Leadership — brings together research, learning and innovation to strengthen leadership and institutional capacity in India and internationally. Our work connects local experience with global knowledge to support inclusive governance and sustainable development.",
+  "DevSolve grew out of a series of conversations over cups of tea and coffee, bringing together people from different generations with a shared vision: to build a forward-looking institution capable of addressing contemporary and emerging development challenges.",
 ];
 
-// "Why Are We Here" — previously unused essay text, shown only on the
-// full /about page to keep the homepage light.
 export const WHY_WE_ARE_HERE = [
-  "Again, we thought — are we making sense? The contemporary global landscape is undergoing a significant transformation in its approach to sustainable development, emphasising the urgent need for informed, capable, and forward-thinking leadership.",
-  "This shift is closely linked to the rapid expansion of knowledge systems and technological advancements, often described as a knowledge revolution, which has the potential to reshape structures of governance, redistribute power, and deepen democratic processes. In such a context, leadership cannot remain static; it must evolve to understand and engage with these emerging dynamics.",
-  "Effective leaders are expected not only to possess technical expertise but also to foster inclusive environments where both younger and older generations are empowered with relevant knowledge and skills. By promoting a knowledge-based society, leaders can enable citizens to participate more actively in governance, improve decision-making processes, and ensure that development initiatives are both sustainable and equitable. This transition ultimately strengthens institutional capacity and enhances the quality of democratic governance.",
+  "Changes in technology and in how knowledge is produced and shared are reshaping public institutions. Leaders need the skills to make informed decisions and the judgement to involve the people those decisions affect.",
+  "DevSolve seeks to make knowledge and skills more accessible across generations so that citizens can participate more actively in governance, contribute to better decisions and support equitable and sustainable development.",
+];
+
+export const APPROACH_OVERVIEW = [
+  "We start with the context in which people and institutions work. We draw on research, data and local experience to understand development challenges, and use insights from elsewhere where they are relevant.",
+  "We connect knowledge with practice through learning, field engagement and collaboration. We use technology where it helps people learn, plan or make better decisions, and work with communities and institutions to develop responses they can adapt and sustain.",
 ];
 
 // Objectives i–ix, verbatim from the founding brief.

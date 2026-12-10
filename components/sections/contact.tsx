@@ -17,7 +17,7 @@ export default function Contact() {
     >
       <Container className="max-w-7xl px-6 md:px-10">
         <SectionHeading
-          title="Contact the Institute"
+          title="For enquiries"
           description="For programme enquiries, institutional partnerships, and further information."
         />
 

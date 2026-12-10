@@ -13,7 +13,7 @@ ${siteName} is a global institute for leadership excellence and institutional ca
 ## Main pages
 
 - [Home](${siteUrl}/): Who DevSolve is, why it exists, what it does and offers, how it is managed, how to work together, and how to get in contact.
-- [Who Are We](${siteUrl}/about): The full origin story, key areas of work, founding rationale, and objectives.
+- [About DevSolve](${siteUrl}/about): The institute's origins, purpose, approach, areas of work and objectives.
 - [What Do We Do](${siteUrl}/what-we-do): Services, the first-year programme and courses, and the research agenda.
 - [What Do We Offer](${siteUrl}/what-we-offer): Courses, learning tools, innovations space, consultancy, research, and publications.
 - [How We Work](${siteUrl}/how-we-work): Governance structure, the four Hubs of Action, and ways to collaborate.
