@@ -12,7 +12,7 @@ export default function WhoAreWe() {
       className="bg-surface"
       visual={
         <div>
-          <h3 className="text-2xl font-semibold text-brand">How we create change</h3>
+          <h3 className="text-2xl font-semibold text-brand">Our Approach</h3>
           <ul className="mt-6 space-y-7">
             {PILLARS.map((pillar) => (
               <li key={pillar.name}>
@@ -27,11 +27,11 @@ export default function WhoAreWe() {
       }
     >
       <SectionHeading
-        title="Knowledge should lead to action."
+        title="Advancing Leadership & Institutional Capacity"
         description="We bring research, learning, and technology together to build capable leaders and stronger institutions. Grounded in local realities. Connected to global knowledge."
       />
       <CtaLink href="/about" variant="underline" className="mt-6">
-        Discover our story →
+        About the Institute →
       </CtaLink>
       <ArtFrame
         className="mt-10 max-w-lg"

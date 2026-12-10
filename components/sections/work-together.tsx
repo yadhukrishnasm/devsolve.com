@@ -9,9 +9,9 @@ export default function WorkTogether() {
         <WarliDancers aria-hidden="true" className="mx-auto w-full max-w-xl text-surface/70" />
         <figcaption className="mt-3 text-center text-sm leading-relaxed text-surface/80">Hands joined in one rhythm — the strength of working together.</figcaption>
       </figure>}>
-      <h2 className="text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">Better things happen together.</h2>
+      <h2 className="text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">Partnerships & Collaboration</h2>
       <p className="mt-6 max-w-xl text-xl leading-relaxed text-surface/85">We work with governments, institutions, communities, and people who want to make development work.</p>
-      <CtaLink href="/how-we-work#work-together" variant="dark" className="mt-8">Work with us →</CtaLink>
+      <CtaLink href="/how-we-work#work-together" variant="dark" className="mt-8">Partner with us →</CtaLink>
     </SplitSection>
   );
 }

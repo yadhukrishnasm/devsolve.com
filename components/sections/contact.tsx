@@ -17,8 +17,8 @@ export default function Contact() {
     >
       <Container className="max-w-7xl px-6 md:px-10">
         <SectionHeading
-          title="Let's start a conversation."
-          description="Have a question or an idea? We'd be glad to hear from you."
+          title="Contact the Institute"
+          description="For programme enquiries, institutional partnerships, and further information."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">

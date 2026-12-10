@@ -53,6 +53,37 @@ html {
 
 
 /* ─── Marquee (partner / affiliation strip) ─── */
+.notice-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+}
+
+.notice-list {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.notice-window:hover .notice-track,
+.notice-window:focus-within .notice-track {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notice-track {
+        animation: none;
+        width: auto;
+    }
+    .notice-list {
+        flex-wrap: wrap;
+    }
+    .notice-list[aria-hidden="true"],
+    .notice-pause {
+        display: none;
+    }
+}
+
 .marquee {
     -webkit-mask-image: linear-gradient(
         90deg,
