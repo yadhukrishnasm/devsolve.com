@@ -52,39 +52,46 @@ html {
 }
 
 
-/* ─── Marquee (partner / affiliation strip) ─── */
-.notice-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 45s linear 2s infinite;
-}
-
+/* ─── Announcements ticker ─── */
 .notice-list {
     display: flex;
-    flex-shrink: 0;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 0 1.5rem;
+    padding-inline: 1rem;
 }
 
-.notice-window:hover .notice-track,
-.notice-window:focus-within .notice-track {
-    animation-play-state: paused;
+.notice-list[aria-hidden="true"] {
+    display: none;
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none) {
-    .notice-track {
-        animation: none;
-        width: auto;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .notice-window {
+        container-type: inline-size;
     }
-    .notice-list {
-        width: 100%;
-        flex-wrap: wrap;
-        row-gap: 0.75rem;
+
+    .notice-window:not(:has(:focus-visible)) .notice-track {
+        display: flex;
+        flex: none;
+        width: max-content;
+        animation: marquee 35s linear infinite;
     }
-    .notice-list[aria-hidden="true"] {
-        display: none;
+
+    .notice-window:not(:has(:focus-visible)) .notice-list {
+        display: flex;
+        flex: none;
+        flex-wrap: nowrap;
+        min-width: 100cqw;
+        white-space: nowrap;
+    }
+
+    #notice-board:hover .notice-track,
+    #notice-board:focus-within .notice-track {
+        animation-play-state: paused;
     }
 }
 
+/* ─── Marquee (partner / affiliation strip) ─── */
 .marquee {
     -webkit-mask-image: linear-gradient(
         90deg,

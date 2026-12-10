@@ -20,33 +20,35 @@ function TriangleFrieze() {
 }
 
 export function NoticeMarquee({ notices }: { notices: Notice[] }) {
-  const scrolls = notices.length > 1;
-  const copies = scrolls ? [false, true] : [false];
-
-  return <aside id="notice-board" aria-labelledby="notice-title" className="bg-surface py-6">
+  return <aside id="notice-board" aria-labelledby="notice-title" className="bg-surface py-4">
     <TriangleFrieze />
-    <div className="mx-auto max-w-7xl px-6 py-5 md:px-10">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h2 id="notice-title" className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
-          <OralMessageIcon aria-hidden="true" focusable="false" className="h-auto w-12 shrink-0 text-brand" />
+    <div className="mx-auto max-w-7xl px-6 py-3 md:px-10">
+      <div className="grid overflow-hidden rounded-sm border border-brand/25 bg-brand/5 md:grid-cols-[auto_minmax(0,1fr)_auto]">
+        <h2 id="notice-title" className="flex items-center gap-2 bg-brand px-4 py-2 text-base font-semibold text-surface">
+          <OralMessageIcon aria-hidden="true" focusable="false" className="h-auto w-9 shrink-0" />
           Announcements
         </h2>
-        <Link href="/resources?category=Announcement" className="inline-block py-2 text-base underline underline-offset-4">All announcements →</Link>
-      </div>
-      <div className="notice-window mt-5 overflow-hidden">
-        <div className={scrolls ? "notice-track" : undefined}>
-          {copies.map((duplicate) => <ul key={String(duplicate)} aria-hidden={duplicate || undefined} inert={duplicate || undefined} className="notice-list">
-            {notices.map((notice) => <li key={notice.id} className="max-w-full pr-3">
-              <Link
-                href={notice.href}
-                className="group flex w-[19rem] max-w-full items-center gap-4 rounded-sm border border-dotted border-brand bg-brand/8 px-4 py-3 text-lg font-medium leading-snug text-brand hover:bg-brand/12 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand sm:px-5"
-              >
-                <span className="line-clamp-2 min-h-[2lh] min-w-0 flex-1 underline-offset-4 group-hover:underline group-focus-visible:underline">{notice.title}</span>
-                <span aria-hidden="true" className="ml-auto shrink-0">→</span>
-              </Link>
-            </li>)}
-          </ul>)}
+        <div className="notice-window flex min-w-0 items-center overflow-hidden">
+          <div className="notice-track">
+            {[false, true].map((duplicate) => (
+              <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className="notice-list">
+                {notices.map((notice) => (
+                  <li key={notice.id} className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rotate-45 bg-brand" />
+                    <Link
+                      href={notice.href}
+                      tabIndex={duplicate ? -1 : undefined}
+                      className="min-w-0 py-2 text-base font-medium text-brand underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {notice.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
+        <Link href="/resources?category=Announcement" className="border-t border-brand/20 px-4 py-2 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand md:flex md:items-center md:border-l md:border-t-0">All announcements →</Link>
       </div>
     </div>
     <TriangleFrieze />
