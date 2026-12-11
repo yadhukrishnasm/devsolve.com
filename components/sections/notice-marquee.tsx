@@ -4,7 +4,7 @@ import { useId } from "react";
 import Link from "next/link";
 import { OralMessageIcon } from "@/components/icons";
 
-type Notice = { id: string; title: string; href: string };
+type Notice = { id: string; title: string; href: string; dateTime: string; dateLabel: string };
 
 function TriangleFrieze() {
   const patternId = useId();
@@ -38,9 +38,10 @@ export function NoticeMarquee({ notices }: { notices: Notice[] }) {
                     <Link
                       href={notice.href}
                       tabIndex={duplicate ? -1 : undefined}
-                      className="min-w-0 py-2 text-base font-medium text-brand underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                      className="group min-w-0 py-3 text-base font-medium text-brand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
                     >
-                      {notice.title}
+                      <time dateTime={notice.dateTime} className="mb-0.5 block text-sm font-normal text-brand/80">{notice.dateLabel}</time>
+                      <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">{notice.title}</span>
                     </Link>
                   </li>
                 ))}

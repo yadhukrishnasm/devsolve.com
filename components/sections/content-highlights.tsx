@@ -7,6 +7,12 @@ import { ContentCard } from "@/components/content/content-card";
 import { SectionShell } from "@/components/ui/section-shell";
 import { CtaLink } from "@/components/ui/cta-link";
 
+const announcementDate = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
 
 function HomeCards({ items }: { items: Work[] }) {
   return <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,7 +35,13 @@ export async function PriorityNotices() {
   const { notices } = getHomeContent(items);
   const announcements = notices.filter((item) => item.category === "Announcement");
   if (announcements.length === 0) return null;
-  return <NoticeMarquee notices={announcements.map((item) => ({ id: item.id, title: item.title, href: contentPath(item) }))} />;
+  return <NoticeMarquee notices={announcements.map((item) => ({
+    id: item.id,
+    title: item.title,
+    href: contentPath(item),
+    dateTime: item.created_at,
+    dateLabel: announcementDate.format(new Date(item.created_at)),
+  }))} />;
 }
 
 
